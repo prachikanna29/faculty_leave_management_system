@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply for Leave</title>
+
+    <!-- Same dashboard CSS -->
+    <link rel="stylesheet" href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+/* =========================================
+   FLASH NOTIFICATIONS
+========================================= */
+
+.flash-container {
+    position: fixed;
+    top: 85px;
+    right: 25px;
+    z-index: 9999;
+
+    width: min(420px, calc(100% - 40px));
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    margin-bottom: 12px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.12);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    animation: slideIn 0.3s ease;
+}
+
+.flash-icon {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-weight: 800;
+}
+
+.flash-text {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.flash-close {
+    border: none;
+    background: transparent;
+
+    font-size: 20px;
+
+    color: #64748b;
+
+    cursor: pointer;
+
+    line-height: 1;
+}
+
+.flash-close:hover {
+    color: #172554;
+}
+
+
+/* SUCCESS */
+
+.flash-message.success {
+    border-left: 4px solid #16a34a;
+}
+
+.flash-message.success .flash-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+
+/* DANGER */
+
+.flash-message.danger {
+    border-left: 4px solid #dc2626;
+}
+
+.flash-message.danger .flash-icon {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* WARNING */
+
+.flash-message.warning {
+    border-left: 4px solid #d97706;
+}
+
+.flash-message.warning .flash-icon {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+
+/* INFO */
+
+.flash-message.info {
+    border-left: 4px solid #2563eb;
+}
+
+.flash-message.info .flash-icon {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* ANIMATION */
+
+@keyframes slideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .flash-container {
+        top: 70px;
+        right: 15px;
+        width: calc(100% - 30px);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+    <!-- =========================================
+         FLASH MESSAGES
+    ========================================= -->
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    
+    {% if messages %}
+    
+    <div class="flash-container">
+    
+        {% for category, message in messages %}
+    
+        <div class="flash-message {{ category }}">
+    
+            <span class="flash-icon">
+    
+                {% if category == 'success' %}
+                ✓
+                {% elif category == 'danger' %}
+                !
+                {% elif category == 'warning' %}
+                ⚠
+                {% else %}
+                ℹ
+                {% endif %}
+    
+            </span>
+    
+            <span class="flash-text">
+                {{ message }}
+            </span>
+    
+            <button type="button" class="flash-close" onclick="this.parentElement.remove()">
+    
+                ×
+    
+            </button>
+    
+        </div>
+    
+        {% endfor %}
+    
+    </div>
+    
+    {% endif %}
+    
+    {% endwith %}
+    
+    
+    <!-- =================================
+         TOP HEADER
+    ================================= -->
+    
+    <header class="top-header">
+    
+        <div class="college-info">
+    
+            <img src="{{ url_for('static',
+                        filename='images/logo.png') }}" alt="College Logo">
+    
+            <div>
+    
+                <h2>
+                    MES Abasaheb Garware College
+                </h2>
+    
+                <p>
+                    Faculty Leave Management System
+                </p>
+    
+            </div>
+    
+        </div>
+    
+    
+        <div class="teacher-info">
+    
+            <span>
+                Prof. {{ teacher[0] }}
+            </span>
+    
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+    
+        </div>
+    
+    </header>
+    
+    
+    <!-- =================================
+         MAIN PORTAL LAYOUT
+    ================================= -->
+    
+    <div class="portal-layout">
+    
+    
+        <!-- =================================
+             SIDEBAR
+        ================================= -->
+    
+        <aside class="sidebar">
+    
+    
+            <p class="sidebar-title">
+                FACULTY PORTAL
+            </p>
+    
+    
+            <a href="{{ url_for('teacher_dashboard') }}" class="sidebar-link">
+    
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+    
+                Dashboard
+    
+            </a>
+
+
+            <a href="{{ url_for('apply_leave') }}" class="sidebar-link active">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </span>
+
+                Apply for Leave
+
+            </a>
+
+
+            <a href="{{ url_for('leave_history') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </span>
+
+                Leave History
+
+            </a>
+
+
+            <a href="{{ url_for('approved_leaves') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
+
+                Approved
+
+            </a>
+
+
+            <a href="{{ url_for('rejected_leaves') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </span>
+
+                Rejected
+
+            </a>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="{{ url_for('logout') }}" class="sidebar-link">
+
+                    <span class="sidebar-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================
+         MAIN CONTENT
+    ================================= -->
+
+        <main class="dashboard-main">
+
+
+            <!-- PAGE HEADER -->
+
+            <section class="page-heading">
+
+                <p class="small-heading">
+                    LEAVE MANAGEMENT
+                </p>
+
+                <h1>
+                    Apply for Leave
+                </h1><br>
+
+                <p>
+                    Submit your leave application to the college administrator.
+                </p><br>
+
+
+            </section>
+
+
+            <!-- =================================
+             APPLICATION CARD
+        ================================= -->
+
+            <section class="leave-application-card">
+
+
+                <!-- CARD HEADER -->
+
+                <div class="application-header">
+
+                    <div class="application-icon">
+
+                        <i class="fa-solid fa-file-pen"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            New Leave Application
+                        </h2>
+
+                        <p>
+                            Fill in the details below to submit your application.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEACHER INFORMATION -->
+
+                <div class="applicant-section">
+
+                    <div class="section-title">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Applicant Information
+
+                    </div>
+
+
+                    <div class="applicant-grid">
+
+
+                        <div class="info-box">
+
+                            <span>
+                                FULL NAME
+                            </span>
+
+                            <strong>
+                                {{ teacher[0] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <span>
+                                COLLEGE EMAIL
+                            </span>
+
+                            <strong>
+                                {{ teacher[1] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <span>
+                                DEPARTMENT
+                            </span>
+
+                            <strong>
+                                {{ teacher[2] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="info-box">
+
+                            <span>
+                                STAFF TYPE
+                            </span>
+
+                            <strong>
+                                {{ teacher[3] }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLICATION FORM -->
+
+                <form method="POST" action="{{ url_for('submit_leave') }}" enctype="multipart/form-data">
+
+
+                    <div class="section-title">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        Leave Details
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- LEAVE TYPE -->
+
+                        <div class="form-group">
+
+                            <label>
+                                Leave Type
+                            </label>
+
+                            <select name="leave_type" required>
+
+                                <!-- <option value="">
+                                    Select Leave Type
+                                </option> -->
+
+                                <option value="Duty">
+                                    Duty Leave
+                                </option>
+
+                                <option value="Casual">
+                                    Casual Leave
+                                </option>
+
+                                <option value="Medical">
+                                    Medical Leave
+                                </option>
+
+                                <!-- <option value="Other">
+                                    Other Leave
+                                </option> -->
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <!-- From Date -->
+                            <div class="form-group">
+                                <label for="from_date">From Date</label>
+
+                                <input type="date" id="from_date" name="from_date" required>
+                            </div>
+
+
+                            <!-- To Date -->
+                            <div class="form-group">
+                                <label for="to_date">To Date</label>
+
+                                <input type="date" id="to_date" name="to_date" required>
+                            </div>
+
+
+                            <!-- Leave Days -->
+                            <div class="form-group">
+
+                                <label for="days">Leave Days</label>
+
+                                <input type="number" id="days" name="days" min="1" readonly
+                                    placeholder="Automatically calculated">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- REASON -->
+
+                        <div class="form-group full-width">
+
+                            <label>
+                                Reason for Leave
+                            </label>
+
+                            <textarea name="reason" rows="6" placeholder="Please explain the reason for your leave..."
+                                required></textarea>
+
+                        </div><br>
+
+
+                        <!-- ADJUSTMENT -->
+
+                        <div class="form-group adjustment-group">
+                            <label for="adjustment">Adjustment <span>*</span></label>
+
+                            <textarea id="adjustment" name="adjustment" rows="2" placeholder="Enter adjustment details"
+                                required></textarea>
+
+                            <small>This field is mandatory.</small>
+                        </div>
+
+
+                        <!-- Supporting Document -->
+
+                        <div class="form-group">
+
+                            <label for="attachment">
+                                Supporting Document
+                            </label>
+
+                            <input type="file" name="attachment" id="attachment"
+                                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+
+                            <small style="color:red">
+                                For Duty leave attachment is mandatory*<br>
+                                </small>
+                            <small>
+                                Upload supporting application/report
+                                (PDF, JPG, PNG, DOC, DOCX)
+                            </small>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="form-actions">
+
+                            <a href="{{ url_for('teacher_dashboard') }}" class="cancel-btn">
+
+                                Cancel
+
+                            </a>
+
+
+                            <button type="submit" class="submit-btn">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                                Submit Application
+
+                            </button>
+
+                        </div>
+
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script>
+
+    const fromDate = document.getElementById("from_date");
+    const toDate = document.getElementById("to_date");
+    const days = document.getElementById("days");
+
+
+    // College holidays received from Flask
+    const collegeHolidays =
+        JSON.parse('{{ holidays | tojson | safe }}');
+
+
+    function calculateDays() {
+
+        if (!fromDate.value || !toDate.value) {
+
+            days.value = "";
+
+            return;
+        }
+
+
+        const start = new Date(
+            fromDate.value + "T00:00:00"
+        );
+
+        const end = new Date(
+            toDate.value + "T00:00:00"
+        );
+
+
+        if (end < start) {
+
+            days.value = "";
+
+            alert(
+                "To Date cannot be before From Date."
+            );
+
+            toDate.value = "";
+
+            return;
+        }
+
+
+        let totalDays = 0;
+
+        let current = new Date(start);
+
+
+        while (current <= end) {
+
+            const year =
+                current.getFullYear();
+
+            const month =
+                String(
+                    current.getMonth() + 1
+                ).padStart(2, "0");
+
+            const date =
+                String(
+                    current.getDate()
+                ).padStart(2, "0");
+
+
+            const currentDate =
+                year + "-" + month + "-" + date;
+
+
+            // Sunday
+            const isSunday =
+                current.getDay() === 0;
+
+
+            // College holiday
+            const isCollegeHoliday =
+                collegeHolidays.includes(
+                    currentDate
+                );
+
+
+            // Count only working days
+            if (
+                !isSunday &&
+                !isCollegeHoliday
+            ) {
+
+                totalDays++;
+
+            }
+
+
+            current.setDate(
+                current.getDate() + 1
+            );
+
+        }
+
+
+        days.value = totalDays;
+
+    }
+
+
+    fromDate.addEventListener(
+        "change",
+        calculateDays
+    );
+
+
+    toDate.addEventListener(
+        "change",
+        calculateDays
+    );
+
+</script>
+</body>
+
+</html>

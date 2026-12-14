@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Leave Application</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+
+    <style>
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        .edit-page {
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            padding: 35px;
+        }
+
+
+        .page-heading {
+
+            margin-bottom: 25px;
+        }
+
+
+        .page-heading .small-heading {
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            letter-spacing: 2px;
+
+            color: #7b8494;
+
+            margin-bottom: 8px;
+        }
+
+
+        .page-heading h1 {
+
+            margin: 0;
+
+            font-size: 30px;
+
+            color: #172554;
+        }
+
+
+        .page-heading p {
+
+            color: #6b7280;
+
+            margin-top: 8px;
+        }
+
+
+        /* =========================================
+           FORM CARD
+        ========================================= */
+
+        .edit-card {
+
+            background: white;
+
+            border: 1px solid #e6e9ef;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.05);
+        }
+
+
+        /* =========================================
+           FORM GROUP
+        ========================================= */
+
+        .form-group {
+
+            margin-bottom: 22px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #374151;
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 12px 14px;
+
+            border: 1px solid #d9dee7;
+
+            border-radius: 9px;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            outline: none;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+
+            border-color: #1d4ed8;
+
+            box-shadow:
+                0 0 0 3px rgba(29,78,216,0.08);
+        }
+
+
+        .form-group textarea {
+
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+
+        /* =========================================
+           TWO COLUMN
+        ========================================= */
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        /* =========================================
+           ADMIN REMARK
+        ========================================= */
+
+        .admin-remark {
+
+            margin-bottom: 25px;
+
+            padding: 16px 18px;
+
+            background: #fff8ed;
+
+            border: 1px solid #f4d9a6;
+
+            border-radius: 12px;
+        }
+
+
+        .admin-remark-title {
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #a16207;
+
+            margin-bottom: 7px;
+        }
+
+
+        .admin-remark p {
+
+            margin: 0;
+
+            font-size: 14px;
+
+            color: #5f6368;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           ATTACHMENT
+        ========================================= */
+
+        .attachment-box {
+
+            border: 1px dashed #cbd5e1;
+
+            background: #f8fafc;
+
+            border-radius: 12px;
+
+            padding: 20px;
+        }
+
+
+        .attachment-box input[type="file"] {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border: 1px solid #d9dee7;
+
+            border-radius: 8px;
+
+            background: white;
+
+            box-sizing: border-box;
+
+            font-size: 13px;
+        }
+
+
+        .attachment-help {
+
+            margin-top: 8px;
+
+            font-size: 12px;
+
+            color: #7b8494;
+        }
+
+
+        .current-document {
+
+            margin-bottom: 12px;
+
+            padding: 10px 12px;
+
+            background: #eef4ff;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            color: #334155;
+        }
+
+
+        .current-document a {
+
+            color: #1d4ed8;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        .current-document a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .form-actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 28px;
+        }
+
+
+        .resubmit-btn {
+
+            flex: 1;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #1e3a8a;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+
+        .resubmit-btn:hover {
+
+            background: #172554;
+        }
+
+
+        .cancel-btn {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 13px 25px;
+
+            border-radius: 9px;
+
+            background: #f1f5f9;
+
+            color: #334155;
+
+            border: 1px solid #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #e2e8f0;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            .edit-page {
+
+                padding: 18px;
+            }
+
+
+            .edit-card {
+
+                padding: 20px;
+            }
+
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-actions {
+
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="top-header">
+
+    <div class="college-info">
+
+        <img
+            src="{{ url_for('static',
+            filename='images/pjog.png') }}"
+            alt="College Logo"
+        >
+
+        <div>
+
+            <h2>
+                MES Abasaheb Garware College
+            </h2>
+
+            <p>
+                Faculty Leave Management System
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="teacher-info">
+
+        <span>
+            Prof. {{ session['teacher_name'] }}
+        </span>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     LAYOUT
+========================================= -->
+
+<div class="portal-layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <p class="sidebar-title">
+            FACULTY PORTAL
+        </p>
+
+
+        <a href="{{ url_for('teacher_dashboard') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">
+                ⌂
+            </span>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('leave_history') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">
+                ▤
+            </span>
+
+            Leave History
+
+        </a>
+
+
+        <a href="{{ url_for('approved_leaves') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">
+                ✓
+            </span>
+
+            Approved
+
+        </a>
+
+
+        <a href="{{ url_for('rejected_leaves') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">
+                ×
+            </span>
+
+            Rejected
+
+        </a>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}"
+               class="sidebar-link logout-link">
+
+                <span class="sidebar-icon">
+                    ↪
+                </span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================= -->
+
+    <main class="dashboard-main">
+
+
+        <div class="edit-page">
+
+
+            <!-- HEADING -->
+
+            <div class="page-heading">
+
+                <p class="small-heading">
+                    LEAVE MANAGEMENT
+                </p>
+
+                <h1>
+                    Edit Leave Application
+                </h1>
+
+                <p>
+                    Make the required changes and resubmit your
+                    returned leave application.
+                </p>
+
+            </div>
+
+
+
+            <!-- FORM CARD -->
+
+            <div class="edit-card">
+
+
+                <!-- =================================
+                     ADMIN REMARK
+                ================================= -->
+
+                <div class="admin-remark">
+
+                    <div class="admin-remark-title">
+
+                        ↩ APPLICATION RETURNED
+
+                    </div>
+
+
+                    <p>
+
+                        <strong>Admin Remarks:</strong>
+
+                        {% if leave[8] %}
+
+                            {{ leave[8] }}
+
+                        {% else %}
+
+                            Please review your application
+                            and make the required changes.
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================
+                     FORM
+                ================================= -->
+
+                <form
+                    method="POST" action="{{ url_for('resubmit_leave',leave_id=leave[0]) }}" enctype="multipart/form-data">
+
+
+                    <!-- LEAVE TYPE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Leave Type
+                        </label>
+
+                        <select
+                            name="leave_type"
+                            required
+                        >
+
+                            <option
+                                value="Casual"
+                                {% if leave[2] == 'Casual' %}
+                                selected
+                                {% endif %}
+                            >
+                                Casual
+                            </option>
+
+
+                            <option
+                                value="Medical"
+                                {% if leave[2] == 'Medical' %}
+                                selected
+                                {% endif %}
+                            >
+                                Medical
+                            </option>
+
+
+                            <option
+                                value="Duty"
+                                {% if leave[2] == 'Duty' %}
+                                selected
+                                {% endif %}
+                            >
+                                Duty
+                            </option>
+
+
+                            <option
+                                value="Other"
+                                {% if leave[2] == 'Other' %}
+                                selected
+                                {% endif %}
+                            >
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DATES -->
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                From Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="from_date"
+                                value="{{ leave[3] }}"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label>
+                                To Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="to_date"
+                                value="{{ leave[4] }}"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DAYS -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Number of Days
+                        </label>
+
+                        <input
+                            type="number"
+                            name="days"
+                            value="{{ leave[5] }}"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- REASON -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Reason for Leave
+                        </label>
+
+                        <textarea
+                            name="reason"
+                            required
+                        >{{ leave[6] }}</textarea>
+
+                    </div>
+
+
+
+                    <!-- ADJUSTMENT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Adjustment
+                        </label>
+
+                        <textarea
+                            name="adjustment"
+                            placeholder="Enter adjustment details..."
+                        >{{ leave[9] if leave[9] else '' }}</textarea>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         ATTACHMENT
+                    ================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Attachment
+                        </label>
+
+
+                        <div class="attachment-box">
+
+
+                            {% if leave[10] %}
+
+                            <div class="current-document">
+
+                                📎 Current Document:
+
+                                <a
+                                    href="{{ url_for(
+                                        'uploaded_file',
+                                        filename=leave[10]
+                                    ) }}"
+                                    target="_blank"
+                                >
+
+                                    View Current Document
+
+                                </a>
+
+                            </div>
+
+                            {% endif %}
+
+
+
+                            <input
+                                type="file"
+                                name="attachment"
+                                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                            >
+
+
+                            <p class="attachment-help">
+
+                                {% if leave[10] %}
+
+                                    Upload a new document only if
+                                    you want to replace the current one.
+
+                                {% else %}
+
+                                    Upload your application or supporting
+                                    report.
+
+                                {% endif %}
+
+                                <br>
+
+                                Accepted formats:
+                                PDF, JPG, PNG, DOC, DOCX.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         BUTTONS
+                    ================================= -->
+
+                    <div class="form-actions">
+
+
+                        <a
+                            href="{{ url_for(
+                                'teacher_dashboard'
+                            ) }}"
+                            class="cancel-btn"
+                        >
+
+                            Cancel
+
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="resubmit-btn"
+                        >
+
+                            ✓ &nbsp; Resubmit Application
+
+                        </button>
+
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

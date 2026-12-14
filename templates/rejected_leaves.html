@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rejected Leaves | Faculty Leave Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+
+        .leave-page {
+            padding: 35px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .small-heading {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1769e0;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 700;
+            color: #172033;
+        }
+
+        .page-heading p {
+            margin-top: 8px;
+            color: #7b8495;
+            font-size: 14px;
+        }
+
+        .leave-card {
+            background: #ffffff;
+            border: 1px solid #e8ecf3;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            padding: 25px 28px;
+            box-shadow: 0 8px 28px rgba(30, 50, 90, 0.06);
+            transition: 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leave-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(30, 50, 90, 0.10);
+        }
+
+        .leave-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #dc4b4b;
+        }
+
+        .leave-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .leave-type {
+            font-size: 12px;
+            font-weight: 700;
+            color: #8a94a6;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .leave-date {
+            font-size: 19px;
+            font-weight: 700;
+            color: #172033;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: #fff1f1;
+            color: #c53d3d;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d64545;
+        }
+
+        .leave-details {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 25px;
+            padding: 22px 0;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #8a94a6;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            margin: 0;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .remarks-section {
+            border-top: 1px solid #edf0f5;
+            padding-top: 18px;
+        }
+
+        .remarks-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #8a94a6;
+            margin-bottom: 8px;
+        }
+
+        .remarks-box {
+            background: #fff8f8;
+            border: 1px solid #f1dada;
+            border-radius: 11px;
+            padding: 13px 15px;
+            color: #6b3a3a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .no-remarks {
+            color: #9aa4b4;
+            font-style: italic;
+        }
+
+        .no-data {
+            background: #ffffff;
+            border: 1px solid #e8ecf3;
+            border-radius: 20px;
+            padding: 70px 30px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(30, 50, 90, 0.05);
+        }
+
+        .no-data-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: #eef4ff;
+            color: #1769e0;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .no-data h3 {
+            margin: 0 0 7px;
+            color: #172033;
+            font-size: 18px;
+        }
+
+        .no-data p {
+            margin: 0;
+            color: #8993a5;
+            font-size: 13px;
+        }
+        @media (max-width: 700px) {
+
+            .leave-page {
+                padding: 20px 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .leave-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .leave-details {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .status-badge {
+                align-self: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="portal-layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <p class="sidebar-title">
+            FACULTY PORTAL
+        </p>
+
+
+        <a href="{{ url_for('teacher_dashboard') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌂</span>
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="{{ url_for('leave_history') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">▤</span>
+            <span>Leave History</span>
+
+        </a>
+
+
+        <a href="{{ url_for('approved_leaves') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">✓</span>
+            <span>Approved</span>
+
+        </a>
+
+
+        <a href="{{ url_for('rejected_leaves') }}"
+           class="sidebar-link active">
+
+            <span class="sidebar-icon">×</span>
+            <span>Rejected</span>
+
+        </a>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}"
+               class="sidebar-link logout-link">
+
+                <span class="sidebar-icon">↪</span>
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <div class="leave-page">
+
+
+            <div class="page-heading">
+
+                <p class="small-heading">
+                    LEAVE MANAGEMENT
+                </p>
+
+                <h1>
+                    Rejected Leave Applications
+                </h1>
+
+                <p>
+                    Leave applications that were rejected by the administrator.
+                </p>
+
+            </div>
+
+
+            {% if leaves %}
+
+                {% for leave in leaves %}
+
+                <div class="leave-card">
+
+
+                    <div class="leave-top">
+
+                        <div>
+
+                            <div class="leave-type">
+                                {{ leave[2] }}
+                            </div>
+
+                            <div class="leave-date">
+
+                                {{ leave[3] }}
+
+                                <span style="color:#9aa4b4;">
+                                    to
+                                </span>
+
+                                {{ leave[4] }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="status-badge">
+
+                            <span class="status-dot"></span>
+
+                            Rejected
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="leave-details">
+
+                        <div class="detail-item">
+
+                            <label>
+                                Number of Days
+                            </label>
+
+                            <p>
+                                {{ leave[5] }} Days
+                            </p>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <label>
+                                Reason
+                            </label>
+
+                            <p>
+                                {{ leave[6] }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="remarks-section">
+
+                        <div class="remarks-title">
+
+                            <span>💬</span>
+
+                            <span>
+                                Admin Remarks
+                            </span>
+
+                        </div>
+
+
+                        <div class="remarks-box">
+
+                            {% if leave[8] %}
+
+                                {{ leave[8] }}
+
+                            {% else %}
+
+                                <span class="no-remarks">
+                                    No remarks provided by the administrator.
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <div class="no-data">
+
+                    <div class="no-data-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        No Rejected Applications
+                    </h3>
+
+                    <p>
+                        You currently have no rejected leave applications.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

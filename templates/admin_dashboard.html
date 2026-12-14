@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Faculty Leave Management</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+
+<body class="admin-dashboard">
+
+
+    <!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="sidebar-logo">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="College Logo">
+
+            <div>
+
+                <h3>MES AGC</h3>
+
+                <span>Faculty Leave Management System</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN MENU -->
+
+        <div class="nav-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="navigation">
+
+
+            <!-- DASHBOARD -->
+
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link active">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- PENDING -->
+
+            <a href="{{ url_for('pending_leave') }}" class="nav-link">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <span>
+                    Pending Applications
+                </span>
+
+                {% if pending > 0 %}
+
+                <span class="notification-badge">
+                    {{ pending }}
+                </span>
+
+                {% endif %}
+
+            </a>
+
+
+            <!-- APPROVED -->
+
+            <a href="{{ url_for('admin_approved_leaves') }}" class="nav-link">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    Approved Leaves
+                </span>
+
+            </a>
+
+
+            <!-- REJECTED -->
+
+            <a href="{{ url_for('admin_rejected_leaves') }}" class="nav-link">
+
+                <i class="fa-solid fa-circle-xmark"></i>
+
+                <span>
+                    Rejected Leaves
+                </span>
+
+            </a>
+
+
+        </nav>
+
+        <!-- LEAVE HISTORY -->
+
+            <a href="{{ url_for('admin_leave_history') }}" class="nav-link">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>
+                    Leave History
+                </span>
+
+            </a>
+
+
+            <!-- LEAVE SETTINGS -->
+
+            <a href="{{ url_for('leave_settings') }}" class="nav-link">
+
+                <i class="fa-solid fa-sliders"></i>
+
+                <span>
+                    Leave Settings
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- =================================================
+         MANAGE TEACHERS
+    ================================================= -->
+
+        <div class="nav-title">
+            MANAGE TEACHERS
+        </div>
+
+
+        <!-- ADD TEACHER -->
+
+        <a href="{{ url_for('add_teacher') }}" class="sidebar-link">
+
+            <span class="sidebar-icon">
+                ＋
+            </span>
+
+            <span>
+                Add Teacher
+            </span>
+
+        </a>
+
+
+        <!-- DELETE TEACHER -->
+
+        <a href="{{ url_for('delete_teacher_page') }}" class="sidebar-link">
+
+            <span class="sidebar-icon">
+                🗑
+            </span>
+
+            <span>
+                Delete Teacher
+            </span>
+
+        </a>
+
+
+        <!-- =================================================
+         BOTTOM
+    ================================================= -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="admin-mini-profile">
+
+                <div class="admin-avatar">
+
+                    {{ session['admin_name'][0] }}
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        {{ session['admin_name'] }}
+                    </strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+                <p class="page-label">
+                    FACULTY LEAVE MANAGEMENT
+                </p>
+
+                <h1>
+                    Admin Dashboard
+                </h1>
+
+                <p class="welcome-text">
+
+                    Welcome back,
+                    {{ session['admin_name'] }}.
+
+                    Here's what's happening today.
+
+                </p>
+
+            </div>
+
+
+            <!-- <div class="topbar-right">
+
+
+            <div class="date-box">
+
+                <i class="fa-regular fa-calendar"></i>
+
+                <span>
+                    {{ today_date }}
+                </span>
+
+            </div> -->
+
+
+            <div class="profile-circle">
+
+                {{ session['admin_name'][0] }}
+
+            </div>
+
+            </div>
+
+
+        </header>
+
+
+        <!-- =================================================
+         FLASH MESSAGES
+    ================================================= -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+        {% for category, message in messages %}
+
+        <div class="flash-message {{ category }}">
+
+            {{ message }}
+
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =================================================
+         STATISTICS
+    ================================================= -->
+
+        <section class="statistics-grid">
+
+
+            <!-- TOTAL FACULTY -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <p>
+                        TOTAL FACULTY
+                    </p>
+
+                    <h2>
+                        {{ total_teachers }}
+                    </h2>
+
+                    <span class="stat-description">
+                        Registered faculty members
+                    </span>
+
+                </div>
+
+
+                <div class="stat-icon faculty-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <p>
+                        PENDING
+                    </p>
+
+                    <h2>
+                        {{ pending }}
+                    </h2>
+
+                    <span class="stat-description">
+                        Applications awaiting review
+                    </span>
+
+                </div>
+
+
+                <div class="stat-icon pending-icon">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPROVED -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <p>
+                        APPROVED
+                    </p>
+
+                    <h2>
+                        {{ approved }}
+                    </h2>
+
+                    <span class="stat-description">
+                        Approved applications
+                    </span>
+
+                </div>
+
+
+                <div class="stat-icon approved-icon">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- REJECTED -->
+
+            <div class="stat-card">
+
+                <div class="stat-content">
+
+                    <p>
+                        REJECTED
+                    </p>
+
+                    <h2>
+                        {{ rejected }}
+                    </h2>
+
+                    <span class="stat-description">
+                        Rejected applications
+                    </span>
+
+                </div>
+
+
+                <div class="stat-icon rejected-icon">
+
+                    <i class="fa-solid fa-circle-xmark"></i>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+         RECENT APPLICATIONS
+    ================================================= -->
+
+        <section class="dashboard-grid">
+
+
+            <div class="applications-panel">
+
+
+                <div class="panel-header">
+
+
+                    <div>
+
+                        <p class="panel-label">
+                            LEAVE MANAGEMENT
+                        </p>
+
+                        <h2>
+                            Recent Applications
+                        </h2>
+
+                    </div>
+
+
+                    <a href="{{ url_for('pending_leave') }}" class="view-all">
+
+                        View All
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+
+                </div>
+
+
+                {% if recent_leaves %}
+
+
+                <div class="applications-list">
+
+
+                    {% for leave in recent_leaves %}
+
+
+                    <div class="application-row">
+
+
+                        <!-- FACULTY -->
+
+                        <div class="faculty-info">
+
+
+                            <div class="faculty-avatar">
+
+                                {{ leave[1][0] | upper }}
+
+                            </div>
+
+
+                            <div>
+
+                                <h4>
+                                    {{ leave[1] }}
+                                </h4>
+
+                                <span>
+                                    {{ leave[4] }} Leave
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- DATES -->
+
+                        <div class="leave-date">
+
+                            <span class="field-label">
+                                DATES
+                            </span>
+
+                            <strong>
+
+                                {{ leave[5] }}
+
+                                -
+
+                                {{ leave[6] }}
+
+                            </strong>
+
+                        </div>
+
+
+                        <!-- DAYS -->
+
+                        <div class="leave-days">
+
+                            <span class="field-label">
+                                DURATION
+                            </span>
+
+                            <strong>
+
+                                {{ leave[7] }}
+
+                                {% if leave[7] == 1 %}
+
+                                Day
+
+                                {% else %}
+
+                                Days
+
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div>
+
+
+                            {% if leave[10] == 'Pending' %}
+
+                            <span class="status pending-status">
+
+                                <i class="fa-solid fa-clock"></i>
+
+                                Pending
+
+                            </span>
+
+
+                            {% elif leave[10] == 'Approved' %}
+
+                            <span class="status approved-status">
+
+                                <i class="fa-solid fa-check"></i>
+
+                                Approved
+
+                            </span>
+
+
+                            {% elif leave[10] == 'Rejected' %}
+
+                            <span class="status rejected-status">
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                                Rejected
+
+                            </span>
+
+
+                            {% else %}
+
+                            <span class="status">
+
+                                {{ leave[10] }}
+
+                            </span>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <!-- REVIEW -->
+
+                        {% if leave[10] == 'Pending' %}
+
+                        <a href="{{ url_for('pending_leave') }}" class="review-button">
+
+                            Review
+
+                        </a>
+
+                        {% else %}
+
+                        <span class="reviewed-text">
+                            Reviewed
+                        </span>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="empty-applications">
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <h3>
+                        No Leave Applications
+                    </h3>
+
+                    <p>
+                        There are no leave applications yet.
+                    </p>
+
+                </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

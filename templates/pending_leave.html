@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pending Leave Applications | Faculty Leave Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .pending-page {
+            padding: 35px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+
+        /* =====================================================
+           PAGE HEADING
+        ===================================================== */
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .small-heading {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1769e0;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 700;
+            color: #172033;
+        }
+
+        .page-heading p:last-child {
+            margin-top: 8px;
+            color: #7b8495;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           APPLICATION CARD
+        ===================================================== */
+
+        .pending-card {
+            background: #ffffff;
+            border: 1px solid #e8ecf3;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 30px rgba(30, 50, 90, 0.07);
+
+            transition: 0.25s ease;
+        }
+
+        .pending-card:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 35px rgba(30, 50, 90, 0.10);
+        }
+
+
+        /* =====================================================
+           APPLICATION TOP
+        ===================================================== */
+
+        .application-top {
+            padding: 24px 28px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-bottom: 1px solid #edf0f5;
+            background: #ffffff;
+        }
+
+
+        .applicant-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .applicant-icon {
+            width: 54px;
+            height: 54px;
+
+            border-radius: 16px;
+
+            background: #eaf2ff;
+            color: #1769e0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+
+        .applicant-header h2 {
+            margin: 0;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            color: #172033;
+        }
+
+
+        .applicant-header p {
+            margin: 5px 0 0;
+
+            color: #7b8495;
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           PENDING BADGE
+        ===================================================== */
+
+        .pending-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            background: #fff7e6;
+            color: #b7791f;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        .pending-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #d69e2e;
+        }
+
+
+        /* =====================================================
+           CARD BODY
+        ===================================================== */
+
+        .application-body {
+            padding: 28px;
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            color: #8a94a6;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =====================================================
+           LEAVE INFORMATION
+        ===================================================== */
+
+        .leave-information {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .info-box {
+            background: #f8fafc;
+
+            border: 1px solid #edf0f5;
+
+            border-radius: 14px;
+
+            padding: 17px;
+        }
+
+
+        .info-box label {
+            display: block;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            color: #8a94a6;
+
+            margin-bottom: 7px;
+        }
+
+
+        .info-box p {
+            margin: 0;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            color: #172033;
+        }
+
+
+        /* =====================================================
+           DETAIL GRID
+        ===================================================== */
+
+        .detail-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .detail-section {
+            margin-bottom: 18px;
+        }
+
+
+        .detail-grid .detail-section {
+            margin-bottom: 0;
+        }
+
+
+        .detail-section label {
+            display: block;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            color: #596579;
+
+            margin-bottom: 8px;
+        }
+
+
+        .detail-box {
+            background: #f8fafc;
+
+            border: 1px solid #edf0f5;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            color: #374151;
+
+            line-height: 1.6;
+
+            min-height: 52px;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           SUPPORTING DOCUMENT
+        ===================================================== */
+
+        .document-section {
+            margin-top: 5px;
+            margin-bottom: 25px;
+        }
+
+
+        .document-card {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 15px 17px;
+
+            border: 1px solid #dfe7f5;
+
+            background: #f7faff;
+
+            border-radius: 14px;
+        }
+
+
+        .document-info {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            min-width: 0;
+        }
+
+
+        .document-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 11px;
+
+            background: #e7f0ff;
+            color: #1769e0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 19px;
+
+            flex-shrink: 0;
+        }
+
+
+        .document-name {
+            font-size: 13px;
+            font-weight: 600;
+
+            color: #253047;
+
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+        .document-label {
+            font-size: 11px;
+
+            color: #8993a5;
+
+            margin-top: 3px;
+        }
+
+
+        /* DOCUMENT BUTTONS */
+
+        .document-actions {
+            display: flex;
+
+            gap: 8px;
+
+            flex-shrink: 0;
+        }
+
+
+        .document-btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 7px;
+
+            padding: 9px 14px;
+
+            background: #1769e0;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: 0.2s;
+        }
+
+
+        .document-btn:hover {
+            background: #1258bd;
+
+            transform: translateY(-1px);
+        }
+
+
+        .download-btn {
+            background: #eef4ff;
+            color: #1769e0;
+
+            border: 1px solid #d8e5ff;
+        }
+
+
+        .download-btn:hover {
+            background: #dfeaff;
+        }
+
+
+        .no-document {
+            display: block;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #f8fafc;
+
+            border: 1px dashed #d8dee8;
+
+            color: #8a94a6;
+
+            font-size: 12px;
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           ADMIN ACTION
+        ===================================================== */
+
+        .admin-action {
+            margin-top: 5px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #edf0f5;
+        }
+
+
+        .admin-heading {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .admin-heading-icon {
+            width: 30px;
+            height: 30px;
+
+            border-radius: 8px;
+
+            background: #eef4ff;
+            color: #1769e0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 14px;
+        }
+
+
+        .admin-heading span {
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #374151;
+        }
+
+
+        .admin-action textarea {
+            width: 100%;
+
+            min-height: 95px;
+
+            resize: vertical;
+
+            padding: 14px;
+
+            border: 1px solid #d9dee7;
+
+            border-radius: 12px;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            color: #374151;
+
+            box-sizing: border-box;
+
+            outline: none;
+
+            background: #ffffff;
+
+            transition: 0.2s;
+        }
+
+
+        .admin-action textarea:focus {
+            border-color: #1769e0;
+
+            box-shadow:
+                0 0 0 3px rgba(23, 105, 224, 0.08);
+        }
+
+
+        /* =====================================================
+           ACTION BUTTONS
+        ===================================================== */
+
+        .action-buttons {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr 1fr;
+
+            gap: 12px;
+
+            margin-top: 15px;
+        }
+
+
+        .action-buttons button {
+            min-height: 48px;
+
+            border-radius: 10px;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        /* APPROVE */
+
+        .approve-btn {
+            border: none;
+
+            background: #1769e0;
+
+            color: white;
+        }
+
+
+        .approve-btn:hover {
+            background: #1258bd;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* RETURN */
+
+        .return-btn {
+            background: #fff8e8;
+
+            color: #9a6700;
+
+            border: 1px solid #f0d89a;
+        }
+
+
+        .return-btn:hover {
+            background: #fff1c9;
+        }
+
+
+        /* REJECT */
+
+        .reject-btn {
+            background: #fff1f1;
+
+            color: #c53d3d;
+
+            border: 1px solid #f0caca;
+        }
+
+
+        .reject-btn:hover {
+            background: #ffe0e0;
+        }
+
+
+        /* =====================================================
+           NO DATA
+        ===================================================== */
+
+        .no-data {
+            background: #ffffff;
+
+            border: 1px solid #e8ecf3;
+
+            border-radius: 20px;
+
+            padding: 70px 30px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 30px rgba(30, 50, 90, 0.05);
+        }
+
+
+        .no-data-icon {
+            width: 70px;
+            height: 70px;
+
+            border-radius: 20px;
+
+            background: #eef4ff;
+            color: #1769e0;
+
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 28px;
+        }
+
+
+        .no-data h3 {
+            margin: 0 0 7px;
+
+            color: #172033;
+
+            font-size: 18px;
+        }
+
+
+        .no-data p {
+            margin: 0;
+
+            color: #8993a5;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .leave-information {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .pending-page {
+                padding: 20px 15px;
+            }
+
+
+            .application-top {
+                align-items: flex-start;
+
+                gap: 15px;
+
+                flex-direction: column;
+            }
+
+
+            .application-body {
+                padding: 20px;
+            }
+
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+
+            .document-card {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .document-actions {
+                width: 100%;
+
+                flex-direction: column;
+            }
+
+
+            .document-btn {
+                width: 100%;
+
+                box-sizing: border-box;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .leave-information {
+                grid-template-columns: 1fr;
+            }
+
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="portal-layout">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+            <p class="sidebar-title">
+                ADMIN PORTAL
+            </p>
+
+
+            <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">⌂</span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('pending_leave') }}" class="sidebar-link active">
+
+                <span class="sidebar-icon">●</span>
+
+                <span>
+                    Pending Leaves
+                </span>
+
+            </a>
+
+            
+            <a href="{{ url_for('admin_approved_leaves') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">✓</span>
+
+                <span>
+                    Approved Leaves
+                </span>
+
+            </a>
+
+
+            <a href="{{ url_for('admin_rejected_leaves') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">×</span>
+
+                <span>
+                    Rejected Leaves
+                </span>
+
+            </a>
+
+            
+            <div class="sidebar-bottom">
+
+                <a href="{{ url_for('logout') }}" class="sidebar-link logout-link">
+
+                    <span class="sidebar-icon">↪</span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+        <main class="dashboard-main">
+
+
+            <div class="pending-page">
+
+
+                <!-- PAGE HEADING -->
+
+                <div class="page-heading">
+
+                    <p class="small-heading">
+                        LEAVE MANAGEMENT
+                    </p>
+
+                    <h1>
+                        Pending Leave Applications
+                    </h1>
+
+                    <p>
+                        Review faculty leave requests and take appropriate action.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                 APPLICATIONS
+            ================================================== -->
+
+                {% if leaves %}
+
+
+                {% for leave in leaves %}
+
+
+                <div class="pending-card">
+
+
+                    <!-- =================================================
+                         TEACHER INFORMATION
+                    ================================================== -->
+
+                    <div class="application-top">
+
+                        <div class="applicant-header">
+
+                            <div class="applicant-icon">
+                                👤
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    {{ leave[1] }}
+                                </h2>
+
+                                <p>
+                                    {{ leave[2] }} · {{ leave[3] }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="pending-badge">
+
+                            <span class="pending-dot"></span>
+
+                            Pending Review
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         APPLICATION BODY
+                    ================================================== -->
+
+                    <div class="application-body">
+
+
+                        <div class="section-title">
+                            Leave Details
+                        </div>
+
+
+                        <!-- LEAVE INFORMATION -->
+
+                        <div class="leave-information">
+
+
+                            <div class="info-box">
+
+                                <label>
+                                    Leave Type
+                                </label>
+
+                                <p>
+                                    {{ leave[4] }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <label>
+                                    From Date
+                                </label>
+
+                                <p>
+                                    {{ leave[5].strftime('%d-%m-%Y') if leave[5] else '' }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <label>
+                                    To Date
+                                </label>
+
+                                <p>
+                                    {{ leave[6].strftime('%d-%m-%Y') if leave[6] else '' }}
+                                </p>
+
+                            </div>
+
+
+                            <div class="info-box">
+
+                                <label>
+                                    Total Days
+                                </label>
+
+                                <p>
+                                    {{ leave[7] }}
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <<!--=================================================REASON +
+                            ADJUSTMENT==================================================-->
+
+                            <div class="detail-grid">
+
+
+                                <!-- REASON -->
+
+                                <div class="detail-section">
+
+                                    <label>
+                                        Reason for Leave
+                                    </label>
+
+                                    <div class="detail-box">
+
+                                        {{ leave[8] }}
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ADJUSTMENT -->
+
+                                <div class="detail-section">
+
+                                    <label>
+                                        Adjustment
+                                    </label>
+
+                                    <div class="detail-box">
+
+                                        {% if leave[9] %}
+
+                                        {{ leave[9] }}
+
+                                        {% else %}
+
+                                        <span style="color:#9aa4b4;">
+                                            No adjustment provided.
+                                        </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- =================================================
+     SUPPORTING DOCUMENT
+================================================== -->
+
+                            <div class="document-section">
+
+                                <div class="section-title">
+                                    Supporting Document
+                                </div>
+
+
+                                {% if leave[10] %}
+
+                                <div class="document-card">
+
+
+                                    <!-- DOCUMENT INFORMATION -->
+
+                                    <div class="document-info">
+
+                                        <div class="document-icon">
+                                            📄
+                                        </div>
+
+
+                                        <div>
+
+                                            <div class="document-name">
+                                                {{ leave[10] }}
+                                            </div>
+
+                                            <div class="document-label">
+                                                Document submitted by faculty member
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- DOCUMENT BUTTONS -->
+
+                                    <div class="document-actions">
+
+
+                                        <!-- VIEW DOCUMENT -->
+
+                                        <a href="{{ url_for('uploaded_file', filename=leave[10]) }}" target="_blank"
+                                            class="document-btn">
+
+                                            👁️ View Document
+
+                                        </a>
+
+
+                                        <!-- DOWNLOAD DOCUMENT -->
+
+                                        <a href="{{ url_for('uploaded_file', filename=leave[10]) }}" download
+                                            class="document-btn download-btn">
+
+                                            📥 Download
+
+                                        </a>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                                {% else %}
+
+
+                                <!-- NO DOCUMENT -->
+
+                                <div class="no-document">
+
+                                    📎 &nbsp;
+
+                                    No supporting document was attached
+                                    to this application.
+
+                                </div>
+
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- =================================================
+     ADMIN ACTION
+================================================== -->
+
+                            <div class="admin-action">
+
+
+                                <!-- ADMIN REMARKS HEADING -->
+
+                                <div class="admin-heading">
+
+                                    <div class="admin-heading-icon">
+                                        💬
+                                    </div>
+
+                                    <span>
+                                        Admin Remarks
+                                    </span>
+
+                                </div>
+
+
+                                <!-- STATUS FORM -->
+
+                                <form method="POST" action="{{ url_for('update_leave_status') }}">
+
+
+                                    <!-- LEAVE ID -->
+
+                                    <input type="hidden" name="leave_id" value="{{ leave[0] }}">
+
+
+                                    <!-- REMARKS -->
+
+                                    <textarea name="remarks"
+                                        placeholder="Enter remarks or reason for returning/rejecting this application..."></textarea>
+
+
+                                    <!-- ACTION BUTTONS -->
+
+                                    <div class="action-buttons">
+
+
+                                        <!-- APPROVE -->
+
+                                        <button type="submit" name="status" value="Approved" class="approve-btn">
+
+                                            ✓ &nbsp; Approve Application
+
+                                        </button>
+
+
+                                        <!-- RETURN -->
+
+                                        <button type="submit" name="status" value="Returned" class="return-btn">
+
+                                            ↩️ &nbsp; Return
+
+                                        </button>
+
+
+                                        <!-- REJECT -->
+
+                                        <button type="submit" name="status" value="Rejected" class="reject-btn">
+
+                                            × &nbsp; Reject Application
+
+                                        </button>
+
+
+                                    </div>
+
+
+                                </form>
+
+
+                            </div>
+                            <!-- =====================================================
+     END APPLICATION BODY
+====================================================== -->
+
+                    </div>
+
+
+                    <!-- =====================================================
+     END PENDING CARD
+====================================================== -->
+
+                </div>
+
+
+                {% endfor %}
+
+
+                {% else %}
+
+
+                <!-- =====================================================
+     NO PENDING APPLICATIONS
+====================================================== -->
+
+                <div class="no-data">
+
+                    <div class="no-data-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        No Pending Applications
+                    </h3>
+
+                    <p>
+                        There are currently no leave applications
+                        waiting for approval.
+                    </p>
+
+                </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+</body>
+
+</html>

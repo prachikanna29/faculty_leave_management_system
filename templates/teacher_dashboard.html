@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <style>
+        /* =========================================
+           RECENT APPLICATIONS
+        ========================================= */
+
+        .recent-section {
+            margin-top: 35px;
+        }
+
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 18px;
+        }
+
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #172554;
+        }
+
+
+        .section-heading a {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        .section-heading a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           TABLE
+        ========================================= */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+
+            background: #ffffff;
+
+            border: 1px solid #e6e9ef;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.04);
+        }
+
+
+        .table-container table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+        }
+
+
+        .table-container th {
+
+            padding: 16px 18px;
+
+            text-align: left;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            color: #7b8494;
+
+            background: #f8fafc;
+
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+
+        .table-container td {
+
+            padding: 18px;
+
+            font-size: 13px;
+
+            color: #374151;
+
+            border-bottom: 1px solid #edf0f4;
+
+            vertical-align: middle;
+        }
+
+
+        .table-container tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        .table-container tbody tr:hover {
+            background: #fafcff;
+        }
+
+
+        /* =========================================
+           LEAVE TYPE
+        ========================================= */
+
+        .leave-type-text {
+
+            font-weight: 600;
+
+            color: #172554;
+        }
+
+
+        /* =========================================
+           REASON
+        ========================================= */
+
+        .reason-text {
+
+            max-width: 180px;
+
+            line-height: 1.5;
+
+            color: #475569;
+        }
+
+
+        /* =========================================
+           STATUS BADGES
+        ========================================= */
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        /* Pending */
+
+        .status.pending {
+
+            background: #fff7ed;
+
+            color: #c2410c;
+        }
+
+
+        /* Approved */
+
+        .status.approved {
+
+            background: #ecfdf5;
+
+            color: #047857;
+        }
+
+
+        /* Rejected */
+
+        .status.rejected {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        /* Returned */
+
+        .status.returned {
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+        }
+
+
+        /* =========================================
+           ACTION BUTTON
+        ========================================= */
+
+        .edit-resubmit-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 8px 13px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            background: #eef4ff;
+
+            color: #1d4ed8;
+
+            border: 1px solid #dbeafe;
+
+            transition: 0.2s;
+        }
+
+
+        .edit-resubmit-btn:hover {
+
+            background: #dbeafe;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           UNDER REVIEW
+        ========================================= */
+
+        .reviewed-text {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           RETURNED APPLICATION ROW
+        ========================================= */
+
+        .returned-row {
+
+            background: #f8fbff !important;
+        }
+
+
+        .returned-row:hover {
+
+            background: #f1f7ff !important;
+        }
+
+
+        .returned-action {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 4px 0;
+        }
+
+
+        .returned-action p {
+
+            margin: 0;
+
+            font-size: 13px;
+
+            color: #475569;
+
+            line-height: 1.6;
+        }
+
+
+        .returned-action strong {
+
+            color: #172554;
+        }
+
+
+        /* =========================================
+           EMPTY DATA
+        ========================================= */
+
+        .no-data {
+
+            text-align: center;
+
+            padding: 35px !important;
+
+            color: #7b8494 !important;
+
+            font-size: 13px;
+        }
+
+        /* =========================================
+   LEAVE ACTION BUTTONS
+========================================= */
+
+.cancel-leave-btn {
+
+    border: 1px solid #fecaca;
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    padding: 7px 12px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.cancel-leave-btn:hover {
+
+    background: #fee2e2;
+
+    transform: translateY(-1px);
+}
+
+
+.view-action {
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+.edit-action {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 7px 12px;
+
+    border-radius: 8px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.edit-action:hover {
+
+    background: #dbeafe;
+}
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 900px) {
+
+            .returned-action {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .section-heading {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         TOP HEADER
+    ========================= -->
+
+    <header class="top-header">
+
+        <div class="college-info">
+
+            <img src="{{ url_for('static',
+                filename='images/logo.png') }}" alt="College Logo">
+
+            <div>
+
+                <h2>
+                    MES Abasaheb Garware College
+                </h2>
+
+                <p>
+                    Faculty Leave Management System
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="teacher-info">
+
+            <span>
+                Prof. {{ teacher[1] }}
+            </span>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         PAGE LAYOUT
+    ========================= -->
+
+    <div class="portal-layout">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================= -->
+
+        <aside class="sidebar">
+
+
+            <p class="sidebar-title">
+                FACULTY PORTAL
+            </p>
+
+
+            <!-- Dashboard -->
+
+            <a href="{{ url_for('teacher_dashboard') }}" class="sidebar-link active">
+
+                <span class="sidebar-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+
+            <!-- Leave History -->
+
+            <a href="{{ url_for('leave_history') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    ▤
+                </span>
+
+                <span>
+                    Leave History
+                </span>
+
+            </a>
+
+
+
+            <!-- Approved -->
+
+            <a href="{{ url_for('approved_leaves') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    ✓
+                </span>
+
+                <span>
+                    Approved
+                </span>
+
+
+                {% if approved_unread > 0 %}
+
+                <span class="notification-badge">
+                    {{ approved_unread }}
+                </span>
+
+                {% endif %}
+
+            </a>
+
+
+
+            <!-- Rejected -->
+
+            <a href="{{ url_for('rejected_leaves') }}" class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    ×
+                </span>
+
+                <span>
+                    Rejected
+                </span>
+
+
+                {% if rejected_unread > 0 %}
+
+                <span class="notification-badge">
+                    {{ rejected_unread }}
+                </span>
+
+                {% endif %}
+
+            </a>
+
+
+
+            <!-- Logout -->
+
+            <div class="sidebar-bottom">
+
+                <a href="{{ url_for('logout') }}" class="sidebar-link logout-link">
+
+                    <span class="sidebar-icon">
+                        ↪
+                    </span>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================= -->
+
+        <main class="dashboard-main">
+
+
+            <!-- =========================
+                 WELCOME
+            ========================= -->
+
+            <section class="welcome-section">
+
+
+                <div>
+
+                    <p class="small-heading">
+                        FACULTY PORTAL
+                    </p>
+
+
+                    <h1>
+                        Hello, Prof. {{ teacher[1] }} 👋
+                    </h1>
+
+
+                    <p>
+                        Manage your leave requests and leave balance.
+                    </p>
+
+                </div>
+
+
+
+                <a href="{{ url_for('apply_leave') }}" class="apply-button">
+
+                    + &nbsp; Apply for Leave
+
+                </a>
+
+            </section>
+
+
+
+            <!-- =========================
+                 LEAVE BALANCE
+            ========================= -->
+
+            <section class="balance-section">
+
+
+                <p class="small-heading">
+                    BALANCE OVERVIEW
+                </p>
+
+
+
+                <div class="balance-cards">
+
+
+                    <!-- Casual Leave -->
+
+                    <div class="balance-card">
+
+                        <p>
+                            CASUAL LEAVE
+                        </p>
+
+                        <h2>
+
+                            {{ casual_remaining }}
+
+                            <span>
+                                / {{ casual_total }}
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <!-- Medical Leave -->
+
+                    <div class="balance-card">
+
+                        <p>
+                            MEDICAL LEAVE
+                        </p>
+
+                        <h2>
+
+                            {{ medical_remaining }}
+
+                            <span>
+                                / {{ medical_total }}
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <!-- Other Leave -->
+
+                    <!-- <div class="balance-card">
+
+                        <p>
+                            OTHER LEAVE
+                        </p>
+
+                        <h2>
+
+                            {{ other_remaining }}
+
+                            <span>
+                                / —
+                            </span>
+
+                        </h2>
+
+                    </div> -->
+
+
+
+                    <!-- Duty Leave -->
+
+                    <div class="balance-card">
+
+                        <p>
+                            DUTY LEAVE
+                        </p>
+
+                        <h2>
+
+                            ∞
+
+                            <span>
+                                Unlimited
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =========================
+                 RECENT APPLICATIONS
+            ========================= -->
+
+            <section class="recent-section">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <p class="small-heading">
+                            RECENT HISTORY
+                        </p>
+
+
+                        <h2>
+                            Leave Applications
+                        </h2>
+
+                    </div>
+
+
+                    <a href="{{ url_for('leave_history') }}">
+                        View All
+                    </a>
+
+                </div>
+
+
+
+                <div class="table-container">
+
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Type
+                                </th>
+
+                                <th>
+                                    From
+                                </th>
+
+                                <th>
+                                    To
+                                </th>
+
+                                <th>
+                                    Days
+                                </th>
+
+                                <th>
+                                    Reason
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+<tbody>
+
+    {% if leaves %}
+
+        {% for leave in leaves %}
+
+        <!-- =========================================
+             NORMAL LEAVE APPLICATION ROW
+        ========================================== -->
+
+        <tr>
+
+            <!-- LEAVE TYPE -->
+
+            <td>
+
+                <span class="leave-type-text">
+
+                    {% if leave[2] == 'Casual' %}
+                        Casual
+                    {% elif leave[2] == 'Medical' %}
+                        Medical
+                    {% elif leave[2] == 'Duty' %}
+                        Duty
+                    {% else %}
+                        {{ leave[2] }}
+                    {% endif %}
+
+                </span>
+
+            </td>
+
+
+            <!-- FROM DATE -->
+
+            <td>
+
+                {{ leave[3].strftime('%d-%m-%Y')
+                   if leave[3] else '' }}
+
+            </td>
+
+
+            <!-- TO DATE -->
+
+            <td>
+
+                {{ leave[4].strftime('%d-%m-%Y')
+                   if leave[4] else '' }}
+
+            </td>
+
+
+            <!-- DAYS -->
+
+            <td>
+
+                {{ leave[5] }}
+
+            </td>
+
+
+            <!-- REASON -->
+
+            <td>
+
+                <span class="reason-text">
+
+                    {{ leave[6] }}
+
+                </span>
+
+            </td>
+
+
+            <!-- STATUS -->
+
+            <td>
+
+                {% if leave[9] == 'Pending' %}
+
+                    <span class="status pending">
+                        ● Pending
+                    </span>
+
+                {% elif leave[9] == 'Approved' %}
+
+                    <span class="status approved">
+                        ✓ Approved
+                    </span>
+
+                {% elif leave[9] == 'Rejected' %}
+
+                    <span class="status rejected">
+                        × Rejected
+                    </span>
+
+                {% elif leave[9] == 'Returned' %}
+
+                    <span class="status returned">
+                        ↩ Returned
+                    </span>
+
+                {% else %}
+
+                    <span class="status">
+                        {{ leave[9] }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- ACTION -->
+
+            <td>
+
+                {% if leave[9] == 'Pending' %}
+
+                    <form method="POST"
+                          action="{{ url_for('delete_leave',
+                                             leave_id=leave[0]) }}"
+                          onsubmit="return confirm('Are you sure you want to cancel this pending leave application?');">
+
+                        <button type="submit"
+                                class="cancel-leave-btn">
+
+                            🗑 Cancel Leave
+
+                        </button>
+
+                    </form>
+
+
+                {% elif leave[9] == 'Returned' %}
+
+                    <a href="{{ url_for('edit_leave',
+                                        leave_id=leave[0]) }}"
+                       class="edit-resubmit-btn">
+
+                        ✎ Edit & Resubmit
+
+                    </a>
+
+
+                {% elif leave[9] == 'Approved' %}
+
+                    <a href="{{ url_for('approved_leaves') }}"
+                       class="reviewed-text"
+                       style="text-decoration:none;">
+
+                        View
+
+                    </a>
+
+
+                {% elif leave[9] == 'Rejected' %}
+
+                    <a href="{{ url_for('rejected_leaves') }}"
+                       class="reviewed-text"
+                       style="text-decoration:none;">
+
+                        View
+
+                    </a>
+
+
+                {% else %}
+
+                    <span class="reviewed-text">
+                        —
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+
+        <!-- =========================================
+             RETURNED LEAVE INFORMATION
+        ========================================== -->
+
+        {% if leave[9] == 'Returned' %}
+
+        <tr class="returned-row">
+
+            <td colspan="7">
+
+                <div class="returned-action">
+
+
+                    <div class="returned-info">
+
+                        <span class="returned-title">
+
+                            ↩ Application Returned
+
+                        </span>
+
+
+                        <p>
+
+                            <strong>
+                                Admin Remarks:
+                            </strong>
+
+                            {% if leave[10] %}
+
+                                {{ leave[10] }}
+
+                            {% else %}
+
+                                Please review your application and make the required changes.
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="{{ url_for('edit_leave',
+                                        leave_id=leave[0]) }}"
+                       class="edit-resubmit-btn">
+
+                        ✎ &nbsp; Edit & Resubmit
+
+                    </a>
+
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endif %}
+
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <!-- =========================================
+             NO LEAVE APPLICATIONS
+        ========================================== -->
+
+        <tr>
+
+            <td colspan="7" class="no-data">
+
+                <div class="no-data-content">
+
+                    <div class="no-data-icon">
+                        📋
+                    </div>
+
+
+                    <h3>
+                        No Leave Applications
+                    </h3>
+
+
+                    <p>
+                        You have not submitted any leave applications yet.
+                    </p>
+
+
+                    <a href="{{ url_for('apply_leave') }}"
+                       class="apply-button">
+
+                        + &nbsp; Apply for Leave
+
+                    </a>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+
+    {% endif %}
+
+</tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================
+     RETURNED APPLICATION STYLE
+========================= -->
+
+    <style>
+        /* Returned application row */
+
+        .returned-row td {
+            padding: 0 !important;
+            border-top: none !important;
+        }
+
+
+        /* Returned information box */
+
+        .returned-action {
+            margin: 0 15px 18px 15px;
+            padding: 18px 20px;
+
+            background: #fff8ed;
+
+            border: 1px solid #f4d9a6;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* Returned title */
+
+        .returned-title {
+            display: inline-block;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #a16207;
+
+            margin-bottom: 7px;
+        }
+
+
+        /* Admin remarks */
+
+        .returned-info p {
+            margin: 0;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            color: #5f6368;
+        }
+
+        .returned-info p strong {
+            color: #374151;
+        }
+
+
+        /* Edit and Resubmit button */
+
+        .edit-resubmit-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            white-space: nowrap;
+
+            padding: 10px 17px;
+
+            background: #1e3a8a;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+
+        }
+
+        .edit-resubmit-btn:hover {
+
+            background: #172554;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        /* No data */
+
+        .no-data {
+            text-align: center;
+
+            padding: 50px 20px !important;
+
+            color: #6b7280;
+        }
+
+
+        .no-data-content {
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .no-data-icon {
+            font-size: 35px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .no-data-content h3 {
+            margin: 0 0 8px 0;
+
+            font-size: 18px;
+
+            color: #374151;
+        }
+
+
+        .no-data-content p {
+            margin: 0 0 20px 0;
+
+            font-size: 14px;
+
+            color: #6b7280;
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            .returned-action {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+            .edit-resubmit-btn {
+
+                width: 100%;
+
+            }
+
+        }
+    </style>
+
+
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rejected Leaves</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <div class="college-info">
+
+        <img src="{{ url_for('static',
+                    filename='images/logo.png') }}"
+             alt="College Logo">
+
+        <div>
+
+            <h2>MES Abasaheb Garware College</h2>
+
+            <p>Faculty Leave Management System</p>
+
+        </div>
+
+    </div>
+
+    <div class="teacher-info">
+
+        <span>
+            Admin
+        </span>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="portal-layout">
+
+    <aside class="sidebar">
+
+        <p class="sidebar-title">
+            ADMIN PORTAL
+        </p>
+
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌂</span>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for('pending_leave') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⏳</span>
+
+            Pending Leaves
+
+        </a>
+
+
+        <a href="{{ url_for('admin_approved_leaves') }}"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">✓</span>
+
+            Approved Leaves
+
+        </a>
+
+
+        <a href="{{ url_for('admin_rejected_leaves') }}"
+           class="sidebar-link active">
+
+            <span class="sidebar-icon">×</span>
+
+            Rejected Leaves
+
+        </a>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}"
+               class="sidebar-link logout-link">
+
+                <span class="sidebar-icon">↪</span>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <section class="welcome-section">
+
+            <div>
+
+                <p class="small-heading">
+                    ADMIN PORTAL
+                </p>
+
+                <h1>
+                    Rejected Leaves
+                </h1>
+
+                <p>
+                    View all leave applications rejected by the admin.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="recent-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="small-heading">
+                        LEAVE HISTORY
+                    </p>
+
+                    <h2>
+                        Rejected Applications
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Teacher</th>
+                            <th>Department</th>
+                            <th>Leave Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Days</th>
+                            <th>Reason</th>
+                            <th>Adjustment</th>
+                            <th>Remarks</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% if leaves %}
+
+                        {% for leave in leaves %}
+
+                        <tr>
+
+                            <td>
+                                {{ leave[1] }}
+                            </td>
+
+                            <td>
+                                {{ leave[2] }}
+                            </td>
+
+                            <td>
+                                {{ leave[4] }}
+                            </td>
+
+                            <td>
+                                {{ leave[5].strftime('%d-%m-%Y') if leave[5] else '' }}
+                            </td>
+
+                            <td>
+                                {{ leave[6].strftime('%d-%m-%Y') if leave[6] else '' }}
+                            </td>
+
+                            <td>
+                                {{ leave[7] }}
+                            </td>
+
+                            <td>
+                                {{ leave[8] }}
+                            </td>
+
+                            <td>
+                                {{ leave[9] }}
+                            </td>
+
+                            <td>
+                                {{ leave[11] or '—' }}
+                            </td>
+
+                            <td>
+
+                                <span class="status rejected">
+                                    Rejected
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="10"
+                                class="no-data">
+
+                                No rejected leaves found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

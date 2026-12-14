@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Portal | MES Abasaheb Garware College</title>
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+<!-- =========================
+     TOP HEADER
+========================= -->
+
+<header class="top-header">
+
+    <div class="college-info">
+
+        <img src="{{ url_for('static',
+                    filename='images/logo.png') }}"
+             alt="College Logo">
+
+        <div>
+
+            <h2>
+                MES Abasaheb Garware College
+            </h2>
+
+            <p>
+                Faculty Leave Management System
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN LOGIN AREA
+========================= -->
+
+<main class="login-container">
+
+
+    <!-- LEFT INFORMATION SECTION -->
+
+    <section class="welcome-area">
+
+        <p class="small-heading">
+            FACULTY PORTAL
+        </p>
+
+        <h1>
+            Welcome back
+        </h1>
+
+        <p class="welcome-text">
+
+            Sign in to manage your leave applications,
+            check your leave balance, and track your
+            leave history.
+
+        </p>
+
+        <div class="portal-info">
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <span>
+                    Apply and manage leave applications
+                </span>
+
+            </div>
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-chart-simple"></i>
+
+                <span>
+                    View your leave balance
+                </span>
+
+            </div>
+
+            <div class="info-item">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>
+                    Track application history
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN FORM -->
+
+    <section class="login-box">
+
+        <div class="login-heading">
+
+            <img src="{{ url_for('static',
+                        filename='images/logo.png') }}"
+                 alt="College Logo">
+
+            <h2>
+                Sign in
+            </h2>
+
+            <p>
+                Use your authorized college account
+            </p>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages =
+                get_flashed_messages(
+                    with_categories=true
+                )
+        %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="alert {{ category }}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- LOGIN FORM -->
+
+        <form action="/login"
+              method="POST">
+
+
+            <!-- LOGIN TYPE -->
+
+            <div class="form-group">
+
+                <label for="role">
+                    Login as
+                </label>
+
+                <select id="role"
+                        name="role"
+                        required>
+
+                    <option value="permanent">
+                        Permanent Teacher
+                    </option>
+
+                    <option value="consolidated">
+                        Consolidated Teacher
+                    </option>
+
+                    <option value="admin">
+                        Admin
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    College Email
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your college email"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+
+                    <i class="fa-solid fa-eye"
+                       id="togglePassword">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button type="submit"
+                    class="login-button">
+
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+
+                Sign In
+
+            </button>
+
+        </form>
+
+
+        <div class="login-footer">
+
+            <p>
+                Authorized faculty members only
+            </p>
+
+            <small>
+                Need help? Contact the College Administrator.
+            </small>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 MES Abasaheb Garware College
+    <span>•</span>
+    Faculty Leave Management System
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script src="{{ url_for('static',
+             filename='js/login.js') }}">
+</script>
+
+</body>
+
+</html>

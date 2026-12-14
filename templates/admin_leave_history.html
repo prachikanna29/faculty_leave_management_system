@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Leave History | Faculty Leave Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .history-page {
+
+            padding: 35px;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+        }
+
+
+        /* =====================================================
+           HEADING
+        ===================================================== */
+
+        .page-heading {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .small-heading {
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            color: #1769e0;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .page-heading h1 {
+
+            margin: 0;
+
+            font-size: 30px;
+
+            color: #172033;
+
+        }
+
+
+        .page-heading p {
+
+            margin-top: 8px;
+
+            color: #7b8495;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           TEACHER CARD
+        ===================================================== */
+
+        .teacher-card {
+
+            background: white;
+
+            border: 1px solid #e8ecf3;
+
+            border-radius: 20px;
+
+            margin-bottom: 30px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 30px rgba(30, 50, 90, 0.07);
+
+        }
+
+
+        /* =====================================================
+           TEACHER HEADER
+        ===================================================== */
+
+        .teacher-header {
+
+            padding: 25px 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            border-bottom: 1px solid #edf0f5;
+
+        }
+
+
+        .teacher-icon {
+
+            width: 55px;
+
+            height: 55px;
+
+            border-radius: 16px;
+
+            background: #eaf2ff;
+
+            color: #1769e0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 24px;
+
+        }
+
+
+        .teacher-header h2 {
+
+            margin: 0;
+
+            font-size: 19px;
+
+            color: #172033;
+
+        }
+
+
+        .teacher-header p {
+
+            margin: 5px 0 0;
+
+            color: #7b8495;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           TEACHER BODY
+        ===================================================== */
+
+        .teacher-body {
+
+            padding: 28px;
+
+        }
+
+
+        /* =====================================================
+           YEAR SECTION
+        ===================================================== */
+
+        .year-section {
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .year-section:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .year-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+
+            padding: 15px 18px;
+
+            background: #f7faff;
+
+            border: 1px solid #dfe7f5;
+
+            border-radius: 13px;
+
+        }
+
+
+        .year-title {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            color: #172033;
+
+        }
+
+
+        .year-total {
+
+            padding: 8px 13px;
+
+            border-radius: 20px;
+
+            background: #eaf2ff;
+
+            color: #1769e0;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           LEAVE TABLE
+        ===================================================== */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+
+            border: 1px solid #edf0f5;
+
+            border-radius: 13px;
+
+        }
+
+
+        .history-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+
+        }
+
+
+        .history-table th {
+
+            padding: 13px;
+
+            text-align: left;
+
+            background: #f8fafc;
+
+            color: #7b8495;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+        }
+
+
+        .history-table td {
+
+            padding: 14px 13px;
+
+            border-top: 1px solid #edf0f5;
+
+            color: #374151;
+
+            font-size: 13px;
+
+        }
+
+
+        .history-table tr:hover {
+
+            background: #fafcff;
+
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status {
+
+            display: inline-flex;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        .status-approved {
+
+            background: #e8f8ef;
+
+            color: #23834b;
+
+        }
+
+
+        .status-pending {
+
+            background: #fff7e6;
+
+            color: #b7791f;
+
+        }
+
+
+        .status-rejected {
+
+            background: #fff1f1;
+
+            color: #c53d3d;
+
+        }
+
+
+        .status-returned {
+
+            background: #f1efff;
+
+            color: #6554c0;
+
+        }
+
+
+        /* =====================================================
+           DOCUMENT BUTTON
+        ===================================================== */
+
+        .document-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 7px 10px;
+
+            background: #1769e0;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        .document-btn:hover {
+
+            background: #1258bd;
+
+        }
+
+
+        .no-document {
+
+            color: #9aa4b4;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =====================================================
+           NO HISTORY
+        ===================================================== */
+
+        .no-data {
+
+            background: white;
+
+            border: 1px solid #e8ecf3;
+
+            border-radius: 20px;
+
+            padding: 70px 30px;
+
+            text-align: center;
+
+        }
+
+
+        .no-data-icon {
+
+            font-size: 40px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .no-data h3 {
+
+            margin: 0 0 7px;
+
+            color: #172033;
+
+        }
+
+
+        .no-data p {
+
+            margin: 0;
+
+            color: #8993a5;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .history-page {
+
+                padding: 20px 15px;
+
+            }
+
+
+            .teacher-header {
+
+                align-items: flex-start;
+
+            }
+
+
+            .teacher-body {
+
+                padding: 20px;
+
+            }
+
+
+            .year-header {
+
+                align-items: flex-start;
+
+                gap: 10px;
+
+                flex-direction: column;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="portal-layout">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="College Logo">
+
+        <div>
+
+            <h3>MES AGC</h3>
+
+            <span>
+                Faculty Leave Management System
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         MAIN MENU
+    ================================================= -->
+
+    <div class="nav-title">
+        MAIN MENU
+    </div>
+
+
+    <nav class="navigation">
+
+
+        <!-- DASHBOARD -->
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="nav-link">
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <!-- PENDING -->
+
+        <a href="{{ url_for('pending_leave') }}"
+           class="nav-link">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <span>
+                Pending Applications
+            </span>
+
+        </a>
+
+
+        <!-- LEAVE HISTORY -->
+
+        <a href="{{ url_for('admin_leave_history') }}"
+           class="nav-link active">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <span>
+                Leave History
+            </span>
+
+        </a>
+
+
+        <!-- APPROVED -->
+
+        <a href="{{ url_for('admin_approved_leaves') }}"
+           class="nav-link">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <span>
+                Approved Leaves
+            </span>
+
+        </a>
+
+
+        <!-- REJECTED -->
+
+        <a href="{{ url_for('admin_rejected_leaves') }}"
+           class="nav-link">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            <span>
+                Rejected Leaves
+            </span>
+
+        </a>
+
+
+        <!-- LEAVE SETTINGS -->
+
+        <a href="{{ url_for('leave_settings') }}"
+           class="nav-link">
+
+            <i class="fa-solid fa-sliders"></i>
+
+            <span>
+                Leave Settings
+            </span>
+
+        </a>
+
+
+    </nav>
+
+
+    <!-- =================================================
+         MANAGE TEACHERS
+    ================================================= -->
+
+    <div class="nav-title">
+        MANAGE TEACHERS
+    </div>
+
+
+    <!-- ADD TEACHER -->
+
+    <a href="{{ url_for('add_teacher') }}"
+       class="sidebar-link">
+
+        <span class="sidebar-icon">
+            <i class="fa-solid fa-user-plus"></i>
+        </span>
+
+        <span>
+            Add Teacher
+        </span>
+
+    </a>
+
+
+    <!-- DELETE TEACHER -->
+
+    <a href="{{ url_for('delete_teacher_page') }}"
+       class="sidebar-link">
+
+        <span class="sidebar-icon">
+            <i class="fa-solid fa-user-minus"></i>
+        </span>
+
+        <span>
+            Delete Teacher
+        </span>
+
+    </a>
+
+
+    <!-- =================================================
+         BOTTOM
+    ================================================= -->
+
+    <div class="sidebar-bottom">
+
+
+        <!-- ADMIN PROFILE -->
+
+        <div class="admin-mini-profile">
+
+            <div class="admin-avatar">
+
+                {{ session['admin_name'][0] }}
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    {{ session['admin_name'] }}
+                </strong>
+
+                <small>
+                    Administrator
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <a href="{{ url_for('logout') }}"
+           class="logout-link">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+
+    </div>
+
+
+</aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ===================================================== -->
+
+    <main class="dashboard-main">
+
+
+        <div class="history-page">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+                <p class="small-heading">
+                    LEAVE MANAGEMENT
+                </p>
+
+                <h1>
+                    Teacher Leave History
+                </h1>
+
+                <p>
+                    View complete leave history of all faculty members.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 TEACHERS
+            ================================================= -->
+
+            {% if teacher_history %}
+
+
+                {% for teacher_id, teacher in teacher_history.items() %}
+
+
+                <div class="teacher-card">
+
+
+                    <!-- TEACHER HEADER -->
+
+                    <div class="teacher-header">
+
+                        <div class="teacher-icon">
+                            👤
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+                                {{ teacher.name }}
+                            </h2>
+
+                            <p>
+
+                                {{ teacher.department }}
+
+                                &nbsp; • &nbsp;
+
+                                {{ teacher.staff_type }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TEACHER BODY -->
+
+                    <div class="teacher-body">
+
+
+                        {% for year, leaves in teacher.years.items() %}
+
+
+                        <div class="year-section">
+
+
+                            <!-- YEAR HEADER -->
+
+                            <div class="year-header">
+
+
+                                <div class="year-title">
+
+                                    📅 {{ year }}
+
+                                </div>
+
+
+                                <div class="year-total">
+
+                                    Approved Leave:
+                                    {{ yearly_totals[teacher_id][year] }}
+                                    day(s)
+
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- LEAVE TABLE -->
+
+                            <div class="table-wrapper">
+
+
+                                <table class="history-table">
+
+
+                                    <thead>
+
+                                        <tr>
+
+                                            <th>
+                                                Leave Type
+                                            </th>
+
+                                            <th>
+                                                From
+                                            </th>
+
+                                            <th>
+                                                To
+                                            </th>
+
+                                            <th>
+                                                Days
+                                            </th>
+
+                                            <th>
+                                                Reason
+                                            </th>
+
+                                            <th>
+                                                Status
+                                            </th>
+
+                                            <th>
+                                                Remarks
+                                            </th>
+
+                                            <th>
+                                                Document
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+
+                                    <tbody>
+
+
+                                    {% for leave in leaves %}
+
+
+                                        <tr>
+
+
+                                            <!-- Leave Type -->
+
+                                            <td>
+                                                {{ leave[5] }}
+                                            </td>
+
+
+                                            <!-- From -->
+
+                                            <td>
+                                                {{ leave[6] }}
+                                            </td>
+
+
+                                            <!-- To -->
+
+                                            <td>
+                                                {{ leave[7] }}
+                                            </td>
+
+
+                                            <!-- Days -->
+
+                                            <td>
+                                                {{ leave[8] }}
+                                            </td>
+
+
+                                            <!-- Reason -->
+
+                                            <td>
+                                                {{ leave[9] }}
+                                            </td>
+
+
+                                            <!-- Status -->
+
+                                            <td>
+
+
+                                                {% if leave[12] == 'Approved' %}
+
+                                                    <span class="status status-approved">
+                                                        Approved
+                                                    </span>
+
+
+                                                {% elif leave[12] == 'Pending' %}
+
+                                                    <span class="status status-pending">
+                                                        Pending
+                                                    </span>
+
+
+                                                {% elif leave[12] == 'Rejected' %}
+
+                                                    <span class="status status-rejected">
+                                                        Rejected
+                                                    </span>
+
+
+                                                {% elif leave[12] == 'Returned' %}
+
+                                                    <span class="status status-returned">
+                                                        Returned
+                                                    </span>
+
+
+                                                {% else %}
+
+                                                    <span class="status">
+                                                        {{ leave[12] }}
+                                                    </span>
+
+                                                {% endif %}
+
+
+                                            </td>
+
+
+                                            <!-- Remarks -->
+
+                                            <td>
+
+                                                {% if leave[13] %}
+
+                                                    {{ leave[13] }}
+
+                                                {% else %}
+
+                                                    <span class="no-document">
+                                                        —
+                                                    </span>
+
+                                                {% endif %}
+
+                                            </td>
+
+
+                                            <!-- Document -->
+
+                                            <td>
+
+
+                                                {% if leave[11] %}
+
+
+                                                    <a href="{{ url_for(
+                                                        'uploaded_file',
+                                                        filename=leave[11]
+                                                    ) }}"
+                                                       target="_blank"
+                                                       class="document-btn">
+
+                                                        👁 View
+
+                                                    </a>
+
+
+                                                {% else %}
+
+                                                    <span class="no-document">
+                                                        No document
+                                                    </span>
+
+                                                {% endif %}
+
+
+                                            </td>
+
+
+                                        </tr>
+
+
+                                    {% endfor %}
+
+
+                                    </tbody>
+
+
+                                </table>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                        {% endfor %}
+
+
+                    </div>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <!-- NO HISTORY -->
+
+                <div class="no-data">
+
+                    <div class="no-data-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        No Leave History
+                    </h3>
+
+                    <p>
+                        No teacher leave applications are available yet.
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

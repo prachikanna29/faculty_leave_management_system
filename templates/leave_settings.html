@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Settings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+
+        /* =========================================
+           SETTINGS CARD
+        ========================================= */
+
+        .settings-card {
+
+            background: #ffffff;
+
+            border: 1px solid #e6e9ef;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 4px 18px rgba(0, 0, 0, 0.04);
+
+        }
+
+
+        .settings-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 16px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .settings-icon {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 14px;
+
+            background: #eff6ff;
+
+            color: #1d4ed8;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+        }
+
+
+        .settings-header h2 {
+
+            margin: 0;
+
+            color: #172554;
+
+            font-size: 20px;
+
+        }
+
+
+        .settings-header p {
+
+            margin: 5px 0 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           STAFF SECTION
+        ========================================= */
+
+        .staff-section {
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .staff-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .staff-title > i {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 10px;
+
+            background: #f1f5f9;
+
+            color: #1e3a8a;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .staff-title h3 {
+
+            margin: 0;
+
+            color: #172554;
+
+            font-size: 16px;
+
+        }
+
+
+        .staff-title span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           LEAVE GRID
+        ========================================= */
+
+        .leave-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .leave-box {
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+
+            padding: 18px;
+
+        }
+
+
+        .leave-box label {
+
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #475569;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .leave-box input {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            height: 42px;
+
+            padding: 0 12px;
+
+            border: 1px solid #dbe1ea;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #374151;
+
+            font-size: 13px;
+
+            outline: none;
+
+        }
+
+
+        .leave-box input:focus {
+
+            border-color: #1d4ed8;
+
+        }
+
+
+        .leave-box small {
+
+            display: block;
+
+            margin-top: 7px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           DUTY LEAVE
+        ========================================= */
+
+        .duty-box input {
+
+            background: #f1f5f9;
+
+            cursor: not-allowed;
+
+        }
+
+
+        .unlimited-label {
+
+            margin-top: 8px;
+
+            color: #047857;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           DIVIDER
+        ========================================= */
+
+        .settings-divider {
+
+            border: none;
+
+            border-top: 1px solid #e6e9ef;
+
+            margin: 30px 0;
+
+        }
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .settings-actions {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-top: 25px;
+
+        }
+
+
+        .save-btn,
+        .cancel-btn {
+
+            min-height: 42px;
+
+            padding: 0 18px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+        }
+
+
+        .save-btn {
+
+            border: none;
+
+            background: #1e3a8a;
+
+            color: #ffffff;
+
+        }
+
+
+        .save-btn:hover {
+
+            background: #172554;
+
+        }
+
+
+        .cancel-btn {
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            border: 1px solid #e2e8f0;
+
+        }
+
+
+        .cancel-btn:hover {
+
+            background: #e2e8f0;
+
+        }
+
+
+        /* =========================================
+           HOLIDAY FORM
+        ========================================= */
+
+        .holiday-form {
+
+            margin-top: 10px;
+
+        }
+
+
+        .holiday-add-box {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .holiday-add-btn {
+
+            width: 100%;
+
+            margin-top: 0;
+
+        }
+
+
+        /* =========================================
+           HOLIDAY LIST
+        ========================================= */
+
+        .holiday-list {
+
+            margin-top: 30px;
+
+        }
+
+
+        .holiday-list h4 {
+
+            margin: 0 0 15px;
+
+            color: #172554;
+
+            font-size: 14px;
+
+        }
+
+
+        .holiday-item {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 15px 18px;
+
+            margin-bottom: 10px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+        }
+
+
+        .holiday-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        .holiday-date {
+
+            color: #1e3a8a;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            min-width: 120px;
+
+        }
+
+
+        .holiday-date i {
+
+            margin-right: 6px;
+
+        }
+
+
+        .holiday-name {
+
+            color: #374151;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================================
+           DELETE HOLIDAY
+        ========================================= */
+
+        .delete-holiday-btn {
+
+            border: 1px solid #fecaca;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            padding: 7px 12px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .delete-holiday-btn:hover {
+
+            background: #fee2e2;
+
+        }
+
+
+        /* =========================================
+           NO HOLIDAYS
+        ========================================= */
+
+        .no-holidays {
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            background: #f8fafc;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 12px;
+
+            color: #64748b;
+
+        }
+
+
+        .no-holidays i {
+
+            font-size: 28px;
+
+            margin-bottom: 10px;
+
+            color: #94a3b8;
+
+        }
+
+
+        .no-holidays p {
+
+            margin: 5px 0;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        .no-holidays small {
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 800px) {
+
+            .leave-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .settings-card {
+
+                padding: 20px;
+
+            }
+
+
+            .holiday-item {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .holiday-info {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 7px;
+
+            }
+
+
+            .delete-holiday-btn {
+
+                width: 100%;
+
+            }
+
+
+            .settings-actions {
+
+                flex-direction: column;
+
+            }
+
+
+            .save-btn,
+            .cancel-btn {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         TOP HEADER
+    ========================================= -->
+
+    <header class="top-header">
+
+        <div class="college-info">
+
+            <img src="{{ url_for('static',
+                filename='images/logo.png') }}"
+                alt="College Logo">
+
+            <div>
+
+                <h2>
+                    MES Abasaheb Garware College
+                </h2>
+
+                <p>
+                    Faculty Leave Management System
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="teacher-info">
+
+            <span>
+                Admin
+            </span>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         PORTAL LAYOUT
+    ========================================= -->
+
+    <div class="portal-layout">
+
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================= -->
+
+        <aside class="sidebar">
+
+            <p class="sidebar-title">
+                ADMIN PORTAL
+            </p>
+
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('pending_leave') }}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </span>
+
+                Pending Leaves
+
+            </a>
+
+
+            <a href="{{ url_for('admin_approved_leaves') }}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </span>
+
+                Approved Leaves
+
+            </a>
+
+
+            <a href="{{ url_for('admin_rejected_leaves') }}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </span>
+
+                Rejected Leaves
+
+            </a>
+
+
+            <a href="{{ url_for('add_teacher') }}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </span>
+
+                Add Teacher
+
+            </a>
+
+
+            <a href="{{ url_for('delete_teacher_page') }}"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-users-gear"></i>
+                </span>
+
+                Manage Teachers
+
+            </a>
+
+
+            <a href="{{ url_for('leave_settings') }}"
+               class="sidebar-link active">
+
+                <span class="sidebar-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </span>
+
+                Leave Settings
+
+            </a>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="{{ url_for('logout') }}"
+                   class="sidebar-link logout-link">
+
+                    <span class="sidebar-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </span>
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             MAIN CONTENT
+        ========================================= -->
+
+        <main class="dashboard-main">
+
+
+            <section class="page-heading">
+
+                <p class="small-heading">
+                    ADMINISTRATION
+                </p>
+
+                <h1>
+                    Leave Settings
+                </h1>
+
+                <p>
+                    Manage annual leave limits and college holidays.
+                </p>
+
+            </section>
+
+
+            <!-- CONTINUE IN PART 2 -->
+
+            <!-- =========================================
+                 SETTINGS CARD
+            ========================================= -->
+
+            <section class="settings-card">
+
+
+                <div class="settings-header">
+
+                    <div class="settings-icon">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Annual Leave Configuration
+                        </h2>
+
+                        <p>
+                            Changes made here will automatically apply to the selected staff type.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     LEAVE SETTINGS FORM
+                ========================================= -->
+
+                <form method="POST"
+                      action="{{ url_for('leave_settings') }}">
+
+
+                    <!-- =================================
+                         PERMANENT FACULTY
+                    ================================= -->
+
+                    <div class="staff-section">
+
+                        <div class="staff-title">
+
+                            <i class="fa-solid fa-user-tie"></i>
+
+                            <div>
+
+                                <h3>
+                                    Permanent Faculty
+                                </h3>
+
+                                <span>
+                                    Annual leave entitlement
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="leave-grid">
+
+
+                            <!-- CASUAL -->
+
+                            <div class="leave-box">
+
+                                <label>
+                                    Casual Leave
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="permanent_casual"
+                                    min="0"
+                                    value="{{ settings.permanent_casual }}"
+                                    required>
+
+                                <small>
+                                    Days per year
+                                </small>
+
+                            </div>
+
+
+                            <!-- MEDICAL -->
+
+                            <div class="leave-box">
+
+                                <label>
+                                    Medical Leave
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="permanent_medical"
+                                    min="0"
+                                    value="{{ settings.permanent_medical }}"
+                                    required>
+
+                                <small>
+                                    Days per year
+                                </small>
+
+                            </div>
+
+
+                            <!-- DUTY -->
+
+                            <div class="leave-box duty-box">
+
+                                <label>
+                                    Duty Leave
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value="Unlimited"
+                                    readonly>
+
+                                <div class="unlimited-label">
+
+                                    <i class="fa-solid fa-infinity"></i>
+
+                                    Unlimited
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="settings-divider">
+
+
+                    <!-- =================================
+                         CONSOLIDATED FACULTY
+                    ================================= -->
+
+                    <div class="staff-section">
+
+                        <div class="staff-title">
+
+                            <i class="fa-solid fa-user-group"></i>
+
+                            <div>
+
+                                <h3>
+                                    Consolidated Faculty
+                                </h3>
+
+                                <span>
+                                    Annual leave entitlement
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="leave-grid">
+
+
+                            <!-- CASUAL -->
+
+                            <div class="leave-box">
+
+                                <label>
+                                    Casual Leave
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="consolidated_casual"
+                                    min="0"
+                                    value="{{ settings.consolidated_casual }}"
+                                    required>
+
+                                <small>
+                                    Days per year
+                                </small>
+
+                            </div>
+
+
+                            <!-- MEDICAL -->
+
+                            <div class="leave-box">
+
+                                <label>
+                                    Medical Leave
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="consolidated_medical"
+                                    min="0"
+                                    value="{{ settings.consolidated_medical }}"
+                                    required>
+
+                                <small>
+                                    Days per year
+                                </small>
+
+                            </div>
+
+
+                            <!-- DUTY -->
+
+                            <div class="leave-box duty-box">
+
+                                <label>
+                                    Duty Leave
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value="Unlimited"
+                                    readonly>
+
+                                <div class="unlimited-label">
+
+                                    <i class="fa-solid fa-infinity"></i>
+
+                                    Unlimited
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         SAVE SETTINGS BUTTONS
+                    ================================= -->
+
+                    <div class="settings-actions">
+
+
+                        <a href="{{ url_for('admin_dashboard') }}"
+                           class="cancel-btn">
+
+                            Cancel
+
+                        </a>
+
+
+                        <button type="submit"
+                                class="save-btn">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+
+                            &nbsp; Save Leave Settings
+
+                        </button>
+
+
+                    </div>
+
+
+                </form>
+
+
+                
+
+
+
+
+<!-- =========================================
+     COLLEGE HOLIDAY CALENDAR
+========================================= -->
+
+<hr class="settings-divider">
+
+
+<div class="staff-section">
+
+    <div class="staff-title">
+
+        <i class="fa-solid fa-calendar-days"></i>
+
+        <div>
+
+            <h3>
+                College Holiday Calendar
+            </h3>
+
+            <span>
+                Add festival and college holidays that should not be counted as leave days.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         ADD HOLIDAY
+    ================================= -->
+
+    <form method="POST"
+          action="{{ url_for('add_holiday') }}"
+          class="holiday-form">
+
+        <div class="leave-grid">
+
+
+            <div class="leave-box">
+
+                <label>
+                    Holiday Date
+                </label>
+
+                <input
+                    type="date"
+                    name="holiday_date"
+                    required>
+
+                <small>
+                    Select the holiday date
+                </small>
+
+            </div>
+
+
+            <div class="leave-box">
+
+                <label>
+                    Holiday Name
+                </label>
+
+                <input
+                    type="text"
+                    name="holiday_name"
+                    placeholder="e.g. Diwali Holiday"
+                    maxlength="100"
+                    required>
+
+                <small>
+                    Enter festival or college holiday name
+                </small>
+
+            </div>
+
+
+            <div class="leave-box holiday-add-box">
+
+                <label>
+                    &nbsp;
+                </label>
+
+                <button
+                    type="submit"
+                    class="save-btn holiday-add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    &nbsp; Add Holiday
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </form>
+
+
+    <!-- =================================
+         HOLIDAY LIST
+    ================================= -->
+
+    <div class="holiday-list">
+
+        <h4>
+            Added College Holidays
+        </h4>
+
+
+        {% if holidays %}
+
+            {% for holiday in holidays %}
+
+            <div class="holiday-item">
+
+
+                <div class="holiday-info">
+
+                    <div class="holiday-date">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                        {{ holiday[1].strftime('%d-%m-%Y')
+                           if holiday[1] else '' }}
+
+                    </div>
+
+
+                    <div class="holiday-name">
+
+                        {{ holiday[2] }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELETE HOLIDAY -->
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'delete_holiday',
+                        holiday_id=holiday[0]
+                    ) }}"
+                    onsubmit="return confirm('Are you sure you want to delete this holiday?');">
+
+                    <button
+                        type="submit"
+                        class="delete-holiday-btn">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Delete
+
+                    </button>
+
+                </form>
+
+
+            </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <div class="no-holidays">
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+                <p>
+                    No college holidays have been added yet.
+                </p>
+
+                <small>
+                    Add festival and college holidays above.
+                </small>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+</main>
+
+</div>
+
+
+</body>
+
+</html>

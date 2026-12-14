@@ -1,0 +1,3600 @@
+/* ==========================================
+   MES Abasaheb Garware College
+   Faculty Leave Management System
+   Dashboard CSS - Part 1
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f8fb;
+    color: #172033;
+}
+
+/* Header */
+
+.top-header {
+    background: white;
+    min-height: 72px;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.college-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.college-info img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.college-info h2 {
+    font-size: 18px;
+}
+
+.college-info p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.teacher-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.teacher-info a {
+    text-decoration: none;
+    color: #64748b;
+    border: 1px solid #e5e7eb;
+    padding: 8px 14px;
+    border-radius: 5px;
+}
+
+/* Main */
+
+.dashboard-container {
+    width: 94%;
+    max-width: 1300px;
+    margin: 30px auto;
+}
+
+/* Welcome */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.small-heading {
+    color: #64748b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p:last-child {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.apply-button {
+    background: #2463c5;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.apply-button:hover {
+    background: #174a9b;
+}
+
+/* Balance */
+
+.balance-section {
+    margin-bottom: 35px;
+}
+
+.balance-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    width: 100%;
+}
+
+.balance-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.balance-card p {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.balance-card h2 {
+    font-size: 28px;
+}
+
+.balance-card h2 span {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: normal;
+}
+
+@media (max-width: 900px) {
+    .balance-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .balance-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+.progress-bar {
+    height: 3px;
+    background: #e5e7eb;
+    margin-top: 15px;
+}
+
+.progress {
+    height: 100%;
+    background: #164e9e;
+}
+
+.casual {
+    width: 100%;
+}
+
+.medical {
+    width: 100%;
+}
+
+.other {
+    width: 0%;
+}
+
+.duty {
+    width: 100%;
+}
+
+/* Recent History */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.table-container {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: normal;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-top: 1px solid #edf0f3;
+    font-size: 12px;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+.status.approved {
+    background: #dff7ed;
+    color: #087443;
+}
+
+.status.pending {
+    background: #fff3d6;
+    color: #996800;
+}
+
+.status.rejected {
+    background: #ffe1e8;
+    color: #b4234d;
+}
+
+.no-data {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .top-header {
+        padding: 12px 20px;
+    }
+
+    .college-info h2 {
+        font-size: 14px;
+    }
+
+    .teacher-info span {
+        display: none;
+    }
+
+    .dashboard-container {
+        width: 90%;
+    }
+
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+    }
+
+    .balance-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .balance-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   PORTAL LAYOUT
+========================================= */
+
+.portal-layout {
+    display: flex;
+    min-height: calc(100vh - 73px);
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 220px;
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    padding: 28px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-title {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 0 12px 18px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+
+    text-decoration: none;
+    color: #64748b;
+
+    padding: 12px;
+    margin-bottom: 5px;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+}
+
+.sidebar-link:hover {
+    background: #f6f8fb;
+    color: #2463c5;
+}
+
+.sidebar-link.active {
+    background: #eef4ff;
+    color: #2463c5;
+    font-weight: 600;
+}
+
+.sidebar-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.notification-badge {
+    margin-left: auto;
+
+    min-width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #2463c5;
+    color: white;
+
+    font-size: 10px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.logout-link {
+    border-top: 1px solid #edf0f3;
+    padding-top: 18px;
+}
+
+
+/* =========================================
+   DASHBOARD MAIN
+========================================= */
+
+.dashboard-main {
+    flex: 1;
+    padding: 35px 4%;
+    min-width: 0;
+}
+
+
+/* =========================================
+   VIEW ALL LINK
+========================================= */
+
+.section-heading a {
+    color: #2463c5;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.section-heading a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+@media (max-width: 768px) {
+
+    .portal-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+
+        display: flex;
+        flex-direction: row;
+
+        padding: 10px;
+
+        overflow-x: auto;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .sidebar-link {
+        white-space: nowrap;
+        margin: 0 3px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 0;
+        margin-left: auto;
+    }
+
+    .logout-link {
+        border-top: none;
+        padding-top: 12px;
+    }
+
+    .dashboard-main {
+        padding: 25px 5%;
+    }
+
+}
+/* =========================================
+   YEAR-WISE LEAVE HISTORY
+========================================= */
+
+.year-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 25px;
+}
+
+.year-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 25px;
+
+    border-bottom: 1px solid #edf0f3;
+}
+
+.year-heading h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #172033;
+}
+
+.year-heading span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.year-section .table-container {
+    border: none;
+    overflow-x: auto;
+}
+
+.year-total {
+    padding: 18px 25px;
+
+    text-align: right;
+
+    border-top: 1px solid #edf0f3;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.year-total strong {
+    color: #2463c5;
+    font-size: 15px;
+    margin-left: 5px;
+}
+
+.empty-state {
+    background: white;
+    border: 1px solid #e5e7eb;
+
+    padding: 50px;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+/* =========================================
+   APPROVED / REJECTED LEAVE RECORDS
+========================================= */
+
+.leave-record-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.leave-record {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 25px;
+}
+
+.leave-record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.leave-record-header h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.leave-record-details {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 25px;
+
+    padding: 20px 0;
+}
+
+.leave-record-details span,
+.admin-remarks span {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    margin-bottom: 7px;
+}
+
+.leave-record-details strong {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-remarks {
+    border-top: 1px solid #edf0f3;
+    padding-top: 18px;
+}
+
+.admin-remarks p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+.empty-icon {
+    font-size: 35px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.empty-state h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.status.approved {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.status.rejected {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .leave-record-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .leave-record-details {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+}
+
+/* =========================================
+   APPLY LEAVE PAGE
+========================================= */
+
+.leave-application-card {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    padding: 30px;
+
+    max-width: 1000px;
+
+}
+
+
+/* APPLICATION HEADER */
+
+.application-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding-bottom: 25px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #edf0f3;
+
+}
+
+
+.application-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f1f5f9;
+
+    color: #334155;
+
+    font-size: 22px;
+
+}
+
+
+.application-header h2 {
+
+    font-size: 20px;
+
+    margin: 0 0 5px;
+
+    color: #1e293b;
+
+}
+
+
+.application-header p {
+
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+}
+
+
+/* SECTION TITLE */
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    margin-bottom: 18px;
+
+}
+
+
+.section-title i {
+
+    color: #64748b;
+
+}
+
+
+/* APPLICANT SECTION */
+
+.applicant-section {
+
+    padding-bottom: 25px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #edf0f3;
+
+}
+
+
+.applicant-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.info-box {
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    padding: 15px;
+
+}
+
+
+.info-box span {
+
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: #94a3b8;
+
+    margin-bottom: 7px;
+
+}
+
+
+.info-box strong {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    color: #334155;
+
+    word-break: break-word;
+
+}
+
+
+/* FORM GRID */
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.form-group label {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #475569;
+
+}
+
+
+.form-group input,
+
+.form-group select,
+
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 10px 14px;
+
+    border: 1px solid #dbe1e8;
+
+    background: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    color: #334155;
+
+    outline: none;
+
+    transition: 0.2s;
+
+}
+
+
+.form-group input:focus,
+
+.form-group select:focus,
+
+.form-group textarea:focus {
+
+    border-color: #64748b;
+
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.1);
+
+}
+
+
+.form-group textarea {
+
+    resize: vertical;
+
+}
+
+
+/* NOTE */
+
+.application-note {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    background: #f8fafc;
+
+    border-left: 3px solid #64748b;
+
+    padding: 15px;
+
+    margin-top: 25px;
+
+}
+
+
+.application-note i {
+
+    color: #64748b;
+
+    margin-top: 3px;
+
+}
+
+
+.application-note strong {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: #334155;
+
+    margin-bottom: 3px;
+
+}
+
+
+.application-note p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+/* BUTTONS */
+
+.form-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 28px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid #edf0f3;
+
+}
+
+
+.cancel-btn,
+
+.submit-btn {
+
+    padding: 12px 20px;
+
+    font-size: 13px;
+
+    font-family: inherit;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+
+.cancel-btn {
+
+    color: #64748b;
+
+    border: 1px solid #dbe1e8;
+
+    background: #ffffff;
+
+}
+
+
+.submit-btn {
+
+    border: none;
+
+    background: #334155;
+
+    color: white;
+
+}
+
+
+.submit-btn:hover {
+
+    background: #1e293b;
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .applicant-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .leave-application-card {
+
+        padding: 20px;
+
+    }
+
+
+    .application-header {
+
+        align-items: flex-start;
+
+    }
+
+
+    .applicant-grid,
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .form-actions {
+
+        flex-direction: column-reverse;
+
+    }
+
+
+    .cancel-btn,
+
+    .submit-btn {
+
+        text-align: center;
+
+        width: 100%;
+
+    }
+
+}
+
+/* =========================================
+   PENDING LEAVE APPLICATIONS
+========================================= */
+
+.applications-container {
+
+    max-width: 1000px;
+
+}
+
+
+.leave-review-card {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    margin-bottom: 22px;
+
+    padding: 25px;
+
+}
+
+
+.leave-card-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #edf0f3;
+
+}
+
+
+.faculty-details {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+
+.faculty-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f1f5f9;
+
+    color: #475569;
+
+}
+
+
+.faculty-details h2 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    color: #1e293b;
+
+}
+
+
+.faculty-details p {
+
+    margin: 4px 0 0;
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+
+.pending-badge {
+
+    padding: 7px 12px;
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+.leave-information {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+    padding: 22px 0;
+
+}
+
+
+.leave-information span,
+
+.leave-reason span {
+
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: #94a3b8;
+
+    margin-bottom: 7px;
+
+}
+
+
+.leave-information strong {
+
+    font-size: 13px;
+
+    color: #334155;
+
+}
+
+
+.leave-reason {
+
+    background: #f8fafc;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.leave-reason p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #475569;
+
+}
+
+
+.remarks-box {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.remarks-box label {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #475569;
+
+}
+
+
+.remarks-box textarea {
+
+    width: 100%;
+
+    min-height: 75px;
+
+    padding: 12px;
+
+    resize: vertical;
+
+    border: 1px solid #dbe1e8;
+
+    font-family: inherit;
+
+}
+
+
+.leave-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+}
+
+
+.reject-button,
+
+.approve-button {
+
+    padding: 11px 20px;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+}
+
+
+.reject-button {
+
+    background: #fff1f2;
+
+    color: #be123c;
+
+}
+
+
+.approve-button {
+
+    background: #334155;
+
+    color: #ffffff;
+
+}
+
+
+.approve-button:hover {
+
+    background: #1e293b;
+
+}
+
+
+.empty-state {
+
+    text-align: center;
+
+    padding: 70px 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+}
+
+
+.empty-state i {
+
+    font-size: 45px;
+
+    color: #64748b;
+
+}
+
+
+.empty-state h2 {
+
+    margin: 15px 0 5px;
+
+    font-size: 20px;
+
+}
+
+
+.empty-state p {
+
+    color: #64748b;
+
+}
+
+
+@media (max-width: 700px) {
+
+    .leave-information {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .leave-card-header {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .leave-information {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .leave-actions {
+
+        flex-direction: column;
+
+    }
+
+
+    .reject-button,
+
+    .approve-button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   MES ABASAHEB GARWARE COLLEGE
+   FACULTY LEAVE MANAGEMENT SYSTEM
+   ADMIN DASHBOARD
+===================================================== */
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: 'Poppins', Arial, sans-serif;
+
+    background: #f6f8fb;
+
+    color: #172033;
+
+    min-height: 100vh;
+
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.admin-dashboard .sidebar {
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 250px;
+
+    height: 100vh;
+
+    background: #ffffff;
+
+    border-right: 1px solid #e5e7eb;
+
+    padding: 28px 18px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 1000;
+
+}
+
+
+/* Logo */
+
+.sidebar-logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 10px 28px;
+
+    border-bottom: 1px solid #edf0f3;
+
+}
+
+
+.sidebar-logo img {
+
+    width: 48px;
+
+    height: 48px;
+
+    object-fit: contain;
+
+}
+
+
+.sidebar-logo h3 {
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: #172033;
+
+}
+
+
+.sidebar-logo span {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    margin-top: 2px;
+
+}
+
+
+/* Navigation title */
+
+.nav-title {
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: 600;
+
+    margin: 28px 12px 12px;
+
+}
+
+
+/* Navigation */
+
+.navigation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.nav-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 12px 13px;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    transition: all 0.2s ease;
+
+}
+
+
+.nav-link i {
+
+    width: 20px;
+
+    text-align: center;
+
+    font-size: 15px;
+
+}
+
+
+.nav-link:hover {
+
+    background: #f5f8fc;
+
+    color: #2463c5;
+
+}
+
+
+.nav-link.active {
+
+    background: #eef4ff;
+
+    color: #2463c5;
+
+    font-weight: 600;
+
+}
+
+
+/* Badge */
+
+.notification-badge {
+
+    margin-left: auto;
+
+    min-width: 21px;
+
+    height: 21px;
+
+    padding: 0 5px;
+
+    border-radius: 50%;
+
+    background: #2463c5;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   SIDEBAR BOTTOM
+===================================================== */
+
+.sidebar-bottom {
+
+    margin-top: auto;
+
+}
+
+
+.admin-mini-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 15px 8px;
+
+    border-top: 1px solid #edf0f3;
+
+}
+
+
+.admin-avatar {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #eef4ff;
+
+    color: #2463c5;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.admin-mini-profile strong {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #334155;
+
+}
+
+
+.admin-mini-profile small {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    margin-top: 2px;
+
+}
+
+
+.logout-link {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 10px;
+
+    color: #64748b;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+
+    transition: 0.2s;
+
+}
+
+
+.logout-link:hover {
+
+    background: #fff1f2;
+
+    color: #be123c;
+
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main-content {
+
+    margin-left: 250px;
+
+    min-height: 100vh;
+
+    padding-top: 35px 4% 25px;
+
+    position:relative;
+
+    top:0;
+
+    transform: none;
+
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+    margin-top: 0;
+
+    padding-top: 0;
+}
+
+
+.page-label {
+
+    color: #2463c5;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.8px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.topbar h1 {
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    color: #172033;
+
+}
+
+
+.welcome-text {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.date-box {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    padding: 10px 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+}
+
+
+.date-box i {
+
+    color: #2463c5;
+
+}
+
+
+.profile-circle {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: #2463c5;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+.statistics-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+    margin-top: 0;
+}
+
+
+.stat-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    padding: 20px;
+
+    min-height: 145px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+}
+
+
+.stat-card:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+
+}
+
+
+.stat-content p {
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    letter-spacing: 1.2px;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+
+}
+
+
+.stat-content h2 {
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    color: #172033;
+
+}
+
+
+.stat-description {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    margin-top: 6px;
+
+}
+
+
+.stat-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 17px;
+
+}
+
+
+/* Icon backgrounds */
+
+.faculty-icon {
+
+    background: #eef4ff;
+
+    color: #2463c5;
+
+}
+
+
+.pending-icon {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.approved-icon {
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+}
+
+
+.rejected-icon {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+}
+
+
+/* =====================================================
+   MAIN GRID
+===================================================== */
+
+.dashboard-grid {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 0.9fr);
+
+    gap: 20px;
+
+}
+
+
+/* =====================================================
+   APPLICATION PANEL
+===================================================== */
+
+.applications-panel {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+}
+
+
+.panel-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid #edf0f3;
+
+}
+
+
+.panel-label {
+
+    color: #94a3b8;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+
+}
+
+
+.panel-header h2 {
+
+    font-size: 18px;
+
+    font-weight: 500;
+
+    color: #172033;
+
+}
+
+
+.view-all {
+
+    color: #2463c5;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+}
+
+
+.view-all i {
+
+    margin-left: 5px;
+
+}
+
+
+.view-all:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* =====================================================
+   APPLICATION ROW
+===================================================== */
+
+.applications-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.application-row {
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 0.7fr auto auto;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 17px 24px;
+
+    border-bottom: 1px solid #edf0f3;
+
+    transition: 0.2s;
+
+}
+
+
+.application-row:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.application-row:hover {
+
+    background: #fafbfd;
+
+}
+
+
+/* Faculty */
+
+.faculty-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.faculty-avatar {
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    color: #475569;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.faculty-info h4 {
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    margin-bottom: 3px;
+
+}
+
+
+.faculty-info span {
+
+    font-size: 9px;
+
+    color: #94a3b8;
+
+}
+
+
+/* Date */
+
+.field-label {
+
+    display: block;
+
+    color: #a0a9b8;
+
+    font-size: 7px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 4px;
+
+}
+
+
+.leave-date strong,
+.leave-days strong {
+
+    font-size: 10px;
+
+    color: #475569;
+
+    font-weight: 500;
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 6px 9px;
+
+    border-radius: 20px;
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+.pending-status {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.approved-status {
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+}
+
+
+.rejected-status {
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+}
+
+
+/* Review */
+
+.review-button {
+
+    padding: 7px 11px;
+
+    border: 1px solid #dbe1e8;
+
+    color: #475569;
+
+    text-decoration: none;
+
+    font-size: 8px;
+
+    border-radius: 4px;
+
+    transition: 0.2s;
+
+}
+
+
+.review-button:hover {
+
+    background: #2463c5;
+
+    color: white;
+
+    border-color: #2463c5;
+
+}
+
+
+.reviewed-text {
+
+    color: #94a3b8;
+
+    font-size: 8px;
+
+}
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-applications {
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    color: #94a3b8;
+
+}
+
+
+.empty-applications i {
+
+    font-size: 32px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.empty-applications h3 {
+
+    color: #475569;
+
+    font-size: 14px;
+
+    margin-bottom: 5px;
+
+}
+
+
+.empty-applications p {
+
+    font-size: 10px;
+
+}
+
+
+/* =====================================================
+   RIGHT COLUMN
+===================================================== */
+
+.right-column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+/* =====================================================
+   INFO CARDS
+===================================================== */
+
+.info-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    padding: 20px;
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 45px 1fr;
+
+    gap: 13px;
+
+}
+
+
+.info-card-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eef4ff;
+
+    color: #2463c5;
+
+    font-size: 17px;
+
+}
+
+
+.info-card p {
+
+    color: #94a3b8;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+
+}
+
+
+.info-card h2 {
+
+    font-size: 25px;
+
+    font-weight: 600;
+
+    color: #172033;
+
+}
+
+
+.info-card span {
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+}
+
+
+.pending-summary .info-card-icon {
+
+    background: #fff7ed;
+
+    color: #c2410c;
+
+}
+
+
+.action-link {
+
+    grid-column: 1 / -1;
+
+    margin-top: 8px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #edf0f3;
+
+    color: #2463c5;
+
+    text-decoration: none;
+
+    font-size: 9px;
+
+}
+
+
+.action-link i {
+
+    margin-left: 5px;
+
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.quick-actions {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    padding: 20px;
+
+}
+
+
+.quick-actions h3 {
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    margin-bottom: 15px;
+
+    color: #172033;
+
+}
+
+
+.quick-action {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-decoration: none;
+
+    color: #334155;
+
+    padding: 12px 0;
+
+    border-top: 1px solid #edf0f3;
+
+}
+
+
+.quick-action > span {
+
+    width: 34px;
+
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f8fafc;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+}
+
+
+.quick-action strong {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+}
+
+
+.quick-action small {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+
+    margin-top: 2px;
+
+}
+
+
+.quick-action .arrow {
+
+    margin-left: auto;
+
+    color: #cbd5e1;
+
+    font-size: 9px;
+
+}
+
+
+.quick-action:hover strong {
+
+    color: #2463c5;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.dashboard-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 25px 2px 5px;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .statistics-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .dashboard-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .right-column {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+
+    .quick-actions {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .sidebar {
+
+        position: relative;
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 15px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #e5e7eb;
+
+    }
+
+
+    .sidebar-logo {
+
+        padding-bottom: 15px;
+
+    }
+
+
+    .nav-title {
+
+        display: none;
+
+    }
+
+
+    .navigation {
+
+        flex-direction: row;
+
+        overflow-x: auto;
+
+        padding-top: 12px;
+
+    }
+
+
+    .nav-link {
+
+        white-space: nowrap;
+
+    }
+
+
+    .sidebar-bottom {
+
+        display: none;
+
+    }
+
+
+    .main-content {
+
+        margin-left: 0;
+
+        padding: 25px 5%;
+
+    }
+
+
+    .topbar {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    .topbar h1 {
+
+        font-size: 23px;
+
+    }
+
+
+    .date-box {
+
+        display: none;
+
+    }
+
+
+    .statistics-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .application-row {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+
+    }
+
+
+    .faculty-info {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .right-column {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .statistics-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .stat-card {
+
+        min-height: 125px;
+
+    }
+
+
+    .topbar-right {
+
+        display: none;
+
+    }
+
+
+    .application-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .faculty-info {
+
+        grid-column: auto;
+
+    }
+
+
+    .review-button {
+
+        display: inline-block;
+
+        text-align: center;
+
+    }
+
+
+    .dashboard-footer {
+
+        flex-direction: column;
+
+        gap: 5px;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+/* =====================================================
+   FINAL ADMIN DASHBOARD ADJUSTMENTS
+   ===================================================== */
+
+.admin-dashboard .main-content {
+    margin-left: 250px;
+    padding: 28px 40px;
+    min-height: 100vh;
+}
+
+
+/* ================================
+   TOP HEADER
+================================ */
+
+.admin-dashboard .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.admin-dashboard .page-label {
+    color: #94a3b8;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.admin-dashboard .topbar h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.admin-dashboard .welcome-text {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* ================================
+   STATISTICS BOXES
+================================ */
+
+.admin-dashboard .statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 38px;
+}
+
+.admin-dashboard .stat-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+
+    min-height: 115px;
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.admin-dashboard .stat-content p {
+    color: #94a3b8;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.admin-dashboard .stat-content h2 {
+    font-size: 26px;
+    font-weight: 500;
+    color: #172033;
+    margin-bottom: 5px;
+}
+
+.admin-dashboard .stat-description {
+    color: #94a3b8;
+    font-size: 9px;
+}
+
+.admin-dashboard .stat-icon {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+
+/* ================================
+   CONTENT GRID
+================================ */
+
+.admin-dashboard .dashboard-grid {
+    display: block;
+
+    grid-template-columns: minmax(0, 2.5fr) minmax(260px, 0.9fr);
+
+    gap: 22px;
+
+    align-items: start;
+    width: 100%;
+}
+
+
+/* ================================
+   RECENT APPLICATIONS
+================================ */
+
+.admin-dashboard .applications-panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    width: 100%;
+    max-width: none;
+    min-height: 500px;
+}
+
+.admin-dashboard .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 24px;
+
+    border-bottom: 1px solid #edf0f3;
+}
+
+.admin-dashboard .panel-label {
+    color: #94a3b8;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.admin-dashboard .panel-header h2 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.admin-dashboard .view-all {
+    color: #2463c5;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+
+/* ================================
+   APPLICATION ROW
+================================ */
+
+.admin-dashboard .application-row {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 0.7fr 0.7fr 0.6fr;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid #edf0f3;
+}
+
+.admin-dashboard .faculty-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-dashboard .faculty-avatar {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1f5f9;
+    color: #2463c5;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.admin-dashboard .faculty-info h4 {
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.admin-dashboard .faculty-info span {
+    font-size: 9px;
+    color: #94a3b8;
+}
+
+
+/* Dates / Duration */
+
+.admin-dashboard .field-label {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+
+    margin-bottom: 5px;
+}
+
+.admin-dashboard .leave-date strong,
+.admin-dashboard .leave-days strong {
+    font-size: 10px;
+    font-weight: 500;
+}
+
+
+/* ================================
+   STATUS
+================================ */
+
+.admin-dashboard .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 8px;
+
+    border-radius: 20px;
+
+    font-size: 8px;
+}
+
+.admin-dashboard .pending-status {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.admin-dashboard .approved-status {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.admin-dashboard .rejected-status {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+
+/* Review button */
+
+.admin-dashboard .review-button {
+    text-decoration: none;
+
+    color: #2463c5;
+
+    border: 1px solid #dbe4f0;
+
+    padding: 5px 9px;
+
+    border-radius: 4px;
+
+    font-size: 8px;
+
+    text-align: center;
+}
+
+
+
+/* ================================
+   QUICK ACTIONS
+================================ */
+
+.admin-dashboard .quick-actions {
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 6px;
+
+    padding: 18px;
+}
+
+.admin-dashboard .quick-actions h3 {
+    font-size: 15px;
+    font-weight: 500;
+
+    margin-bottom: 14px;
+}
+
+.admin-dashboard .quick-action {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-top: 1px solid #edf0f3;
+
+    text-decoration: none;
+
+    color: #334155;
+}
+
+.admin-dashboard .quick-action > span {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1f5f9;
+
+    border-radius: 50%;
+
+    font-size: 10px;
+}
+
+.admin-dashboard .quick-action div {
+    flex: 1;
+}
+
+.admin-dashboard .quick-action strong {
+    display: block;
+
+    font-size: 9px;
+
+    font-weight: 500;
+}
+
+.admin-dashboard .quick-action small {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 8px;
+
+    margin-top: 2px;
+}
+
+.admin-dashboard .quick-action .arrow {
+    font-size: 8px;
+    color: #94a3b8;
+}
+
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+
+    .admin-dashboard .main-content {
+        margin-left: 220px;
+        padding: 25px;
+    }
+
+    .admin-dashboard .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-dashboard .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .admin-dashboard .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .admin-dashboard .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard .application-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   APPLY LEAVE - STRUCTURED LAYOUT
+===================================================== */
+
+.leave-application-card {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 30px 35px;
+}
+
+
+/* Applicant Information */
+
+.applicant-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.info-box {
+    min-height: 75px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+}
+
+
+/* Leave Details */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+
+/* Leave Type should take full row */
+
+.form-grid .form-group:first-child {
+    grid-column: 1 / -1;
+}
+
+
+/* Date fields */
+
+.form-grid .form-group:nth-child(2),
+.form-grid .form-group:nth-child(3),
+.form-grid .form-group:nth-child(4) {
+    grid-column: auto;
+}
+
+
+/* Inputs */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dbe1e8;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    color: #334155;
+    border-radius: 4px;
+}
+
+
+/* Leave Days */
+
+#days {
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+
+/* Reason and Adjustment */
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/* Make Reason full width */
+
+.form-group:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+
+/* Buttons */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f3;
+}
+
+
+/* Cancel */
+
+.cancel-btn {
+    padding: 13px 25px;
+    background: #ffffff;
+    color: #64748b;
+    border: 1px solid #dbe1e8;
+    border-radius: 4px;
+}
+
+
+/* Submit */
+
+.submit-btn {
+    padding: 13px 25px;
+    background: #2463c5;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+/* Hover */
+
+.submit-btn:hover {
+    background: #174a9b;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .leave-application-card {
+        padding: 25px;
+    }
+
+    .applicant-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .form-group,
+    .form-grid .form-group:first-child,
+    .form-group:has(textarea) {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .leave-application-card {
+        padding: 20px;
+    }
+
+    .applicant-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   RETURNED LEAVE
+========================================= */
+
+.status.returned {
+    background: #fff7ed;
+    color: #c2410c;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+
+/* Returned message */
+
+.returned-action {
+    margin-top: 15px;
+    padding: 15px 18px;
+    background: #fff7ed;
+    border-left: 3px solid #f97316;
+    border-radius: 4px;
+}
+
+
+.returned-action p {
+    margin: 0 0 12px;
+    color: #475569;
+    font-size: 13px;
+}
+
+
+.returned-action strong {
+    color: #c2410c;
+}
+
+
+/* Edit button */
+
+.edit-resubmit-btn {
+    display: inline-block;
+
+    padding: 9px 15px;
+
+    background: #334155;
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    border-radius: 4px;
+
+    transition: 0.2s;
+}
+
+
+.edit-resubmit-btn:hover {
+    background: #1e293b;
+}
+
+
+.reviewed-text {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   ADMIN TEACHER MANAGEMENT
+===================================================== */
+
+.delete-btn {
+    border: none;
+    padding: 9px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    background: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    opacity: 0.85;
+}
+
+.flash-message {
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.flash-message.success {
+    background: #e8f7ee;
+    color: #198754;
+}
+
+.flash-message.danger {
+    background: #fdeaea;
+    color: #dc3545;
+}
+

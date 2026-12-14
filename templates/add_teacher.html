@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Teacher | Faculty Leave Management</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Poppins -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* =========================
+           TOP HEADER
+        ========================= */
+
+        .top-header {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 45px;
+            border-bottom: 1px solid #e8ecf3;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #1769e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .brand-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: #8a94a6;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-name {
+            font-size: 13px;
+            color: #596579;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1769e0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 45px 30px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #1769e0;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #0d55bd;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #1769e0;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            font-size: 14px;
+            color: #7b8495;
+        }
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            border: 1px solid #e9edf4;
+            box-shadow: 0 8px 30px rgba(30, 50, 90, 0.06);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .form-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #eaf2ff;
+            color: #1769e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .form-header h2 {
+            font-size: 18px;
+            margin-bottom: 3px;
+        }
+
+        .form-header p {
+            font-size: 12px;
+            color: #8a94a6;
+        }
+
+        /* =========================
+           FORM GRID
+        ========================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #394457;
+        }
+
+        .required {
+            color: #e05252;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa4b4;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 50px;
+            border: 1px solid #dfe4ec;
+            border-radius: 10px;
+            padding: 0 15px 0 43px;
+            font-size: 13px;
+            color: #263247;
+            background: #fbfcfe;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #1769e0;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.08);
+        }
+
+        .form-control::placeholder {
+            color: #a5adba;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+    /* =====================================================
+    HOME BUTTON
+    ===================================================== */
+
+        .home-btn {
+            position: absolute;
+            top: 100px;
+            right: 50px;
+
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #eef4ff;
+            color: #1769e0;
+
+            border: 1px solid #dce8ff;
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-size: 20px;
+
+            transition: 0.2s ease;
+        }
+
+        .home-btn:hover {
+            background: #1769e0;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 25px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .btn {
+            height: 46px;
+            padding: 0 22px;
+            border-radius: 9px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cancel {
+            background: #f3f5f8;
+            color: #667085;
+        }
+
+        .btn-cancel:hover {
+            background: #e9edf3;
+        }
+
+        .btn-primary {
+            background: #1769e0;
+            color: white;
+            box-shadow: 0 5px 15px rgba(23, 105, 224, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #0d55bd;
+        }
+
+        /* =========================
+           FLASH MESSAGE
+        ========================= */
+
+        .flash-message {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            background: #eaf7ee;
+            color: #238044;
+            border: 1px solid #cdebd7;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .top-header {
+                padding: 0 20px;
+            }
+
+            .admin-name {
+                display: none;
+            }
+
+            .page-container {
+                padding: 30px 18px;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa4b4;
+            font-size: 14px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px 0 45px;
+            border: 1px solid #e6eaf0;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #1769e0;
+            background: white;
+        }
+
+        .input-wrapper select {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px 0 45px;
+            border: 1px solid #e6eaf0;
+            border-radius: 10px;
+            background: #f8fafc;
+            font-size: 13px;
+            color: #172033;
+            outline: none;
+        }
+
+        .input-wrapper select:focus {
+            border-color: #1769e0;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div class="brand-text">
+                <h3>MES AGC</h3>
+                <span>Faculty Leave Management</span>
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <span class="admin-name">
+                {{ session['admin_name'] }}
+            </span>
+
+            <div class="admin-avatar">
+                {{ session['admin_name'][0] | upper }}
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
+    <main class="page-container">
+
+        <a href="{{ url_for('admin_dashboard') }}" class="home-btn" title="Back to Dashboard">
+            🏠
+        </a>
+
+
+        <div class="page-heading">
+
+            <div class="page-label">
+                FACULTY MANAGEMENT
+            </div>
+
+            <h1>
+                Add Teacher
+            </h1>
+
+            <p>
+                Add a new faculty member to the leave management system.
+            </p>
+
+        </div>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+        {% for category, message in messages %}
+
+        <div class="flash-message">
+            <i class="fa-solid fa-circle-check"></i>
+            {{ message }}
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =========================
+             FORM CARD
+        ========================= -->
+
+        <div class="form-card">
+
+            <div class="form-header">
+
+                <div class="form-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+
+                <div>
+
+                    <h2>
+                        Teacher Information
+                    </h2>
+
+                    <p>
+                        Enter the details of the new faculty member.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form method="POST" action="{{ url_for('add_teacher') }}">
+
+                <div class="form-grid">
+
+
+                    <!-- Teacher Name -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Teacher Name
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input type="text" name="name" class="form-control" placeholder="Enter teacher name"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Email
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input type="email" name="email" class="form-control" placeholder="Enter email address"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password" name="password" class="form-control" placeholder="Create password"
+                                required>
+
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+
+                        <label>Phone Number</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input type="tel" name="phone" placeholder="Enter phone number" maxlength="10"
+                                pattern="[0-9]{10}">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <!-- Department -->
+                        <div class="form-group">
+
+                            <label for="department">
+                                Department *
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-building"></i>
+
+                                <input type="text" id="department" name="department" placeholder="Enter department"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Staff Type -->
+                        <div class="form-group">
+
+                            <label for="staff_type">
+                                Staff Type *
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-briefcase"></i>
+
+                                <select id="staff_type" name="staff_type" required>
+
+                                    <option value="">
+                                        Select Staff Type
+                                    </option>
+
+                                    <option value="Permanent">
+                                        Permanent
+                                    </option>
+
+                                    <option value="Consolidated">
+                                        Consolidated
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+
+                    <div class="form-actions">
+
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-cancel">
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit" class="btn btn-primary">
+
+                            <i class="fa-solid fa-user-plus"></i>
+
+                            Add Teacher
+
+                        </button>
+
+                    </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
